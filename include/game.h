@@ -1,0 +1,182 @@
+#ifndef GAME_H_
+    #define GAME_H_
+
+    #include <CSFML/Graphics.h>
+
+    #define WALK_ACCEL 1000.0f
+    #define RUN_ACCEL 1500.0f
+    #define FRICTION 700.0f
+    #define SKID_DECEL 1800.0f
+    #define MAX_WALK_SPD 400.0f
+    #define MAX_RUN_SPD 600.0f
+    #define JUMP_FORCE -750.0f
+    #define GRAVITY_UP 1000.0f
+    #define GRAVITY_DOWN 2600.0f
+    #define MAX_FALL_SPD 650.0f
+
+typedef enum {
+    SMALL,
+    BIG,
+    FIRE_FLOWER
+} mraio_powerup_t;
+
+typedef enum {
+    ALIVE,
+    DEAD
+} mraio_state_t;
+
+typedef struct {
+    sfSprite *sprite;
+    sfTexture *texture;
+    sfIntRect rect;
+    sfFloatRect bounds;
+    sfRectangleShape *hitbox;
+    sfVector2f size;
+    sfVector2f pos;
+    sfVector2f vel;
+    int frame;
+    sfClock *animation;
+    sfClock *movement;
+    mraio_powerup_t powerup;
+    mraio_state_t state;
+    bool is_grounded;
+    int direction;
+} mraio_t;
+
+typedef struct {
+    sfRenderWindow *render_window;
+    sfVideoMode video_mode;
+    sfVector2u size;
+    sfView *view;
+    float max_view_x;
+    bool cursor;
+} window_t;
+
+typedef struct {
+    sfSprite *sprite;
+    sfTexture *texture;
+} background_t;
+
+typedef enum {
+    CRACKED_BLOCK,
+    BRICK_1,
+    BRICK_2,
+    SOLID_BLOCK_1,
+    CASTLE_TOP_EMPTY,
+    CASTLE_TOP_FULL,
+    CASTLE_DOOR_TOP,
+    BULLET_HEAD,
+    SOLID_BLOCK_2,
+    TREE_TRUNK,
+    BRIDGE,
+    CASTLE_DOOR_LEFT,
+    CASTLE_BRICK,
+    CASTLE_DOOR_RIGHT,
+    CASTLE_DOOR_BOTTOM,
+    BULLET_MIDDLE,
+    SOLID_BLOCK_3,
+    ROPE_TOP_LEFT,
+    ROPE_TOP,
+    ROPE_TOP_RIGHT,
+    THING_3_TOP,
+    THING_4_TOP,
+    BULLET_BOTTOM,
+    DISASSEMBLED_BRICK,
+    SMALL_TREE_TRUNK,
+    FENCE,
+    ROPE_SIDE,
+    THING_3_BOTTOM,
+    THING_4_BOTTOM,
+    TREE_LEAVES_1_LEFT,
+    TREE_LEAVES_1_MIDDLE,
+    TREE_LEAVES_1_RIGHT,
+    TREE_LEAVES_2_LEFT,
+    TREE_LEAVES_2_MIDDLE,
+    TREE_LEAVES_2_RIGHT,
+    SMALL_TREE_TOP,
+    PIPE_HEAD_LEFT,
+    PIPE_HEAD_RIGHT,
+    BUSH_LEFT,
+    BUSH_MIDDLE,
+    BUSH_RIGHT,
+    SMALL_BUSH,
+    LITTLE_TREE,
+    SMALL_TREE_BOTTOM,
+    PIPE_SIDE_LEFT,
+    PIPE_SIDE_RIGHT,
+    BRIDGE_FENCE,
+    LINE_THING,
+    BIG_BUSH_TOP,
+    PIPE_HEAD_RIGHT_GROUND,
+    PIPE_SIDE_RIGHT_GROUND,
+    PIPE_JOIN_1,
+    FLAGPOLE_TOP,
+    BIG_BUSH_UP_LEFT,
+    BIG_BUSH_LEFT,
+    BIG_BUSH_MIDDLE,
+    BIG_BUSH_RIGHT,
+    BIG_BUSH_UP_RIGHT,
+    PIPE_HEAD_LEFT_GROUND,
+    PIPE_SIDE_LEFT_GROUND,
+    PIPE_JOIN_2,
+    FLAGPOLE,
+    CLOUD_TOP_LEFT,
+    CLOUD_TOP_MIDDLE,
+    CLOUD_TOP_RIGHT,
+    WATER_SURFACE,
+    SMALL_CLOUD,
+    CLOUD_BOTTOM_LEFT,
+    CLOUD_BOTTOM_MIDDLE,
+    CLOUD_BOTTOM_RIGHT,
+    WATER,
+    WATER_BRIDGE,
+    SURPRISE_BLOCK,
+    SURPRISE_BLOCK_SOLID,
+    COIN,
+    AXE,
+    FLAG,
+    TILE_COUNT
+} tile_type_t;
+
+typedef enum {
+    OVERWORLD,
+    UNDERGROUND,
+    CASTLE,
+    UNDERWATER,
+    MUSHROOM,
+    SNOW
+} biome_t;
+
+typedef struct {
+    sfSprite *sprite;
+    sfIntRect rect;
+    sfFloatRect bounds;
+    sfVector2f pos;
+    tile_type_t type;
+    bool collision;
+    bool interaction;
+    bool deadly;
+    bool invisible;
+} tile_t;
+
+typedef struct {
+    bool display_mraio;
+    bool display_hitboxes;
+    bool display_background;
+    bool display_tiles;
+} debug_t;
+
+typedef struct {
+    window_t window;
+    background_t background;
+    mraio_t mraio;
+    sfTexture *tileset;
+    tile_t *tiles;
+    int tile_count;
+    biome_t biome;
+    unsigned int world;
+    unsigned int level;
+    debug_t debug;
+} game_t;
+
+#endif /* GAME_H_ */

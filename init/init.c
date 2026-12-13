@@ -1,0 +1,78 @@
+#include "../include/game.h"
+
+int init_window(window_t *window)
+{
+    window->size = (sfVector2u){1280, 720};
+    window->video_mode = (sfVideoMode){window->size, 32};
+    window->render_window = sfRenderWindow_create(window->video_mode,
+        "Spurer Mraio Bros", sfDefaultStyle, sfWindowed, NULL);
+    if (window->render_window == NULL)
+        return (84);
+    sfRenderWindow_setFramerateLimit(window->render_window, 60);
+    sfRenderWindow_setMouseCursorVisible(window->render_window, false);
+    window->view = sfView_create();
+    sfView_setSize(window->view, (sfVector2f){1280, 720});
+    sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 165});
+    sfRenderWindow_setView(window->render_window, window->view);
+    return (0);
+}
+
+void init_background(background_t *background)
+{
+    background->texture =
+        sfTexture_createFromFile("assets/sprites/background.png", NULL);
+    background->sprite = sfSprite_create(background->texture);
+    sfSprite_setScale(background->sprite, (sfVector2f){3.7, 3.7});
+}
+
+void create_hitbox(sfFloatRect *bounds, sfRectangleShape **hitbox)
+{
+    *hitbox = sfRectangleShape_create();
+    sfRectangleShape_setPosition(*hitbox, bounds->position);
+    sfRectangleShape_setSize(*hitbox, bounds->size);
+    sfRectangleShape_setFillColor(*hitbox, sfTransparent);
+    sfRectangleShape_setOutlineColor(*hitbox, sfBlack);
+    sfRectangleShape_setOutlineThickness(*hitbox, 2);
+}
+
+void init_mraio(mraio_t *mraio)
+{
+    mraio->texture =
+        sfTexture_createFromFile("assets/sprites/mraio.png", NULL);
+    mraio->sprite = sfSprite_create(mraio->texture);
+    mraio->size = (sfVector2f){16, 16};
+    sfSprite_setScale(mraio->sprite, (sfVector2f){3.7, 3.7});
+    mraio->pos = (sfVector2f){8 * 3.7 + 7 * 16 * 3.7, 740};
+    sfSprite_setPosition(mraio->sprite, mraio->pos);
+    sfSprite_setOrigin(mraio->sprite,
+        (sfVector2f){mraio->size.x / 2, mraio->size.y / 2});
+    mraio->vel = (sfVector2f){0, 0};
+    mraio->rect = (sfIntRect){{0, 0}, {16, 16}};
+    sfSprite_setTextureRect(mraio->sprite, mraio->rect);
+    mraio->bounds = sfSprite_getGlobalBounds(mraio->sprite);
+    create_hitbox(&mraio->bounds, &mraio->hitbox);
+    mraio->animation = sfClock_create();
+    mraio->movement = sfClock_create();
+    mraio->powerup = SMALL;
+    mraio->state = ALIVE;
+    mraio->frame = 0;
+    mraio->direction = 1;
+    mraio->is_grounded = true;
+}
+
+int init_game(game_t *game)
+{
+    if (init_window(&game->window) == 84)
+        return (84);
+    init_background(&game->background);
+    init_mraio(&game->mraio);
+    game->tileset = sfTexture_createFromFile("assets/sprites/tileset.png", NULL);
+    game->biome = OVERWORLD;
+    game->world = 1;
+    game->level = 1;
+    game->debug.display_mraio = true;
+    game->debug.display_hitboxes = false;
+    game->debug.display_background = false;
+    game->debug.display_tiles = true;
+    return (0);
+}
