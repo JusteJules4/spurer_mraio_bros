@@ -3,10 +3,20 @@
 
 void save_pos(game_t *game);
 void count_tiles(game_t *game);
+void count_enemies(game_t *game);
 sfVector2i get_position_in_tileset(tile_type_t type, biome_t biome);
-void level_parsing(game_t *game);
-int init_game(game_t *game);
+void get_data_enemy(enemy_t *enemy, biome_t biome);
+void tiles_parsing(game_t *game);
+void enemies_parsing(game_t *game);
+int init(game_t *game);
 void view_handler(game_t *game);
+bool rects_overlap(sfFloatRect a, sfFloatRect b);
+void tiles_animations(game_t *game);
+void block_interaction(game_t *game, tile_t *tile);
+void change_direction(mraio_t *mraio);
+void enemies_handler(game_t *game);
+void move_character(game_t *game, mraio_t *mraio, float dt);
+void animate_character(mraio_t *mraio);
 void character_handler(game_t *game);
 void close_game(game_t *game);
 

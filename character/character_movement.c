@@ -1,47 +1,6 @@
-#include <math.h>
 #include <CSFML/Window/Keyboard.h>
 #include "../include/game.h"
 #include "../include/my.h"
-
-void animate_character(mraio_t *mraio)
-{
-    sfTime elapsed = sfClock_getElapsedTime(mraio->animation);
-    bool run = sfKeyboard_isKeyPressed(sfKeyLShift);
-    float time = run ? 0.1 : 0.15;
-    int max_frames;
-
-    if (mraio->powerup == SMALL)
-        max_frames = 3;
-    if (sfTime_asSeconds(elapsed) >= time) {
-        sfClock_restart(mraio->animation);
-        if (mraio->vel.x != 0)
-            mraio->frame = (mraio->frame + 1) % max_frames + 1;
-        else
-            mraio->frame = 0;
-        mraio->rect.position.x = mraio->frame * mraio->size.x;
-        sfSprite_setTextureRect(mraio->sprite, mraio->rect);
-    }
-}
-
-bool rects_overlap(sfFloatRect a, sfFloatRect b)
-{
-    return (a.position.x < b.position.x + b.size.x &&
-            a.position.x + a.size.x > b.position.x &&
-            a.position.y < b.position.y + b.size.y &&
-            a.position.y + a.size.y > b.position.y);
-}
-
-void block_interaction(game_t *game, tile_t *tile)
-{
-    if (!tile->interaction)
-        return;
-    if (tile->type == SURPRISE_BLOCK) {
-        tile->interaction = false;
-        tile->type = SURPRISE_BLOCK_SOLID;
-    }
-    tile->rect.position = get_position_in_tileset(tile->type, game->biome);
-    sfSprite_setTextureRect(tile->sprite, tile->rect);
-}
 
 void horizontal_collision(game_t *game)
 {
@@ -59,6 +18,15 @@ void horizontal_collision(game_t *game)
         }
         if (game->tiles[i].collision)
             game->mraio.vel.x = 0.0f;
+    }
+    for (int i = 0; i < game->enemy_count; i++) {
+        if (!rects_overlap(game->mraio.bounds, game->enemies[i].bounds)
+            || game->enemies[i].state == DEAD)
+            continue;
+        if (game->mraio.vel.x > 0.0f)
+            game->mraio.state = DEAD;
+        else if (game->mraio.vel.x < 0.0f)
+            game->mraio.state = DEAD;
     }
 }
 
@@ -81,6 +49,17 @@ void vertical_collision(game_t *game)
         }
         if (game->tiles[i].collision)
             game->mraio.vel.y = 0.0f;
+    }
+    for (int i = 0; i < game->enemy_count; i++) {
+        if (!rects_overlap(game->mraio.bounds, game->enemies[i].bounds)
+            || game->enemies[i].state == DEAD)
+            continue;
+        if (game->mraio.vel.y > 0.0f) {
+            game->mraio.bounds.position.y = game->enemies[i].bounds.position.y - game->mraio.bounds.size.y;
+            game->enemies[i].state = DEAD;
+            game->mraio.vel.y = JUMP_FORCE;
+        } else if (game->mraio.vel.y < 0.0f)
+            game->mraio.state = DEAD;
     }
 }
 
@@ -131,12 +110,6 @@ void move_character(game_t *game, mraio_t *mraio, float dt)
     mraio->pos = mraio->bounds.position;
 }
 
-void update_hitbox(sfFloatRect *bounds, sfRectangleShape **hitbox)
-{
-    sfRectangleShape_setPosition(*hitbox, bounds->position);
-    sfRectangleShape_setSize(*hitbox, bounds->size);
-}
-
 void change_direction(mraio_t *mraio)
 {
     if (sfKeyboard_isKeyPressed(sfKeyLeft) && mraio->direction == 1)
@@ -144,35 +117,4 @@ void change_direction(mraio_t *mraio)
     if (sfKeyboard_isKeyPressed(sfKeyRight) && mraio->direction == -1)
         mraio->direction = 1;
     sfSprite_setScale(mraio->sprite, (sfVector2f){3.7 * mraio->direction, 3.7});
-}
-
-void character_handler(game_t *game)
-{
-    sfTime elapsed = sfClock_getElapsedTime(game->mraio.movement);
-    float dt = sfTime_asSeconds(elapsed);
-    sfVector2f origin;
-    sfVector2f scale;
-
-    if (dt >= 0.01f) {
-        move_character(game, &game->mraio, dt);
-        sfClock_restart(game->mraio.movement);
-    }
-    origin = sfSprite_getOrigin(game->mraio.sprite);
-    scale = sfSprite_getScale(game->mraio.sprite);
-    sfSprite_setPosition(game->mraio.sprite, (sfVector2f){
-        game->mraio.bounds.position.x + origin.x * fabsf(scale.x),
-        game->mraio.bounds.position.y + origin.y * fabsf(scale.y)});
-    update_hitbox(&game->mraio.bounds, &game->mraio.hitbox);
-    animate_character(&game->mraio);
-    if (game->mraio.vel.y != 0) {
-        game->mraio.rect.position.x = 5 * game->mraio.size.x;
-        sfSprite_setTextureRect(game->mraio.sprite, game->mraio.rect);
-    }
-    change_direction(&game->mraio);
-    if (game->debug.display_mraio)
-        sfRenderWindow_drawSprite(game->window.render_window,
-            game->mraio.sprite, NULL);
-    if (game->debug.display_hitboxes)
-        sfRenderWindow_drawRectangleShape(game->window.render_window,
-            game->mraio.hitbox, NULL);
 }

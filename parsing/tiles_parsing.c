@@ -17,7 +17,7 @@ void allocate_tiles(game_t *game)
     }
 }
 
-int verify_line(char *line)
+static int verify_line(char *line)
 {
     char *el = NULL;
     int i = 0;
@@ -44,7 +44,7 @@ int verify_line(char *line)
 
 void count_tiles(game_t *game)
 {
-    FILE *fp = fopen("level_generator/world_1/level_1.txt", "r");
+    FILE *fp = fopen("level_generator/world_1/level_1/tiles.txt", "r");
     char *line = NULL;
     ssize_t bytes = 1;
     size_t n = 0;
@@ -85,6 +85,7 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     tile->interaction = atoi(strtok(NULL, " \n"));
     tile->deadly = atoi(strtok(NULL, " \n"));
     tile->invisible = atoi(strtok(NULL, " \n"));
+    tile->bottom_animate = false;
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {
         tile->pos.x += 8.0f * 3.7f;
@@ -93,11 +94,14 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     }
     sfSprite_setPosition(tile->sprite, tile->pos);
     tile->bounds = sfSprite_getGlobalBounds(tile->sprite);
+    tile->frame = 0;
+    tile->animation = sfClock_create();
+    tile->movement = sfClock_create();
 }
 
-void level_parsing(game_t *game)
+void tiles_parsing(game_t *game)
 {
-    FILE *fp = fopen("level_generator/world_1/level_1.txt", "r");
+    FILE *fp = fopen("level_generator/world_1/level_1/tiles.txt", "r");
     char *line = NULL;
     ssize_t bytes = 1;
     size_t n = 0;

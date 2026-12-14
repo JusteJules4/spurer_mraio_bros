@@ -1,0 +1,20 @@
+# ID ENEMY_NAME POS(x, y) direction
+
+0 goomba 22 12 l
+0 goomba 40 12 l
+0 goomba 53 12 l
+
+0 goomba 80 4 l
+0 goomba 82 4 l
+
+5 green_koopa_ground 107 11.5 l
+
+0 goomba 114 12 l
+0 goomba 116 12 l
+0 goomba 124 12 l
+0 goomba 126 12 l
+0 goomba 128 12 l
+0 goomba 130 12 l
+
+0 goomba 174 12 l
+0 goomba 176 12 l

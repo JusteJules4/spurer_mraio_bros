@@ -1,4 +1,5 @@
 #include "../include/game.h"
+#include "../include/my.h"
 
 int init_window(window_t *window)
 {
@@ -20,7 +21,7 @@ int init_window(window_t *window)
 void init_background(background_t *background)
 {
     background->texture =
-        sfTexture_createFromFile("assets/sprites/background.png", NULL);
+        sfTexture_createFromFile("assets/sprites/background2.png", NULL);
     background->sprite = sfSprite_create(background->texture);
     sfSprite_setScale(background->sprite, (sfVector2f){3.7, 3.7});
 }
@@ -42,7 +43,7 @@ void init_mraio(mraio_t *mraio)
     mraio->sprite = sfSprite_create(mraio->texture);
     mraio->size = (sfVector2f){16, 16};
     sfSprite_setScale(mraio->sprite, (sfVector2f){3.7, 3.7});
-    mraio->pos = (sfVector2f){8 * 3.7 + 7 * 16 * 3.7, 740};
+    mraio->pos = (sfVector2f){8 * 3.7 + 8 * 16 * 3.7, 740};
     sfSprite_setPosition(mraio->sprite, mraio->pos);
     sfSprite_setOrigin(mraio->sprite,
         (sfVector2f){mraio->size.x / 2, mraio->size.y / 2});
@@ -67,6 +68,7 @@ int init_game(game_t *game)
     init_background(&game->background);
     init_mraio(&game->mraio);
     game->tileset = sfTexture_createFromFile("assets/sprites/tileset.png", NULL);
+    game->enemy_tileset = sfTexture_createFromFile("assets/sprites/enemies.png", NULL);
     game->biome = OVERWORLD;
     game->world = 1;
     game->level = 1;
@@ -74,5 +76,17 @@ int init_game(game_t *game)
     game->debug.display_hitboxes = false;
     game->debug.display_background = false;
     game->debug.display_tiles = true;
+    game->debug.display_enemies = true;
+    return (0);
+}
+
+int init(game_t *game)
+{
+    count_tiles(game);
+    count_enemies(game);
+    if (init_game(game) == 84)
+        return (84);
+    tiles_parsing(game);
+    enemies_parsing(game);
     return (0);
 }

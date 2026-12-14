@@ -20,6 +20,8 @@ void key_pressed_handler(game_t *game, sfEvent *event)
         game->debug.display_hitboxes = !game->debug.display_hitboxes;
     if (event->key.code == sfKeyT)
         game->debug.display_tiles = !game->debug.display_tiles;
+    if (event->key.code == sfKeyE)
+        game->debug.display_enemies = !game->debug.display_enemies;
     if (event->key.code == sfKeyB)
         game->debug.display_background = !game->debug.display_background;
     if (event->key.code == sfKeyEscape)
@@ -69,6 +71,13 @@ void game_handler(game_t *game)
             if (!game->tiles[i].invisible)
                 sfRenderWindow_drawSprite(game->window.render_window,
                     game->tiles[i].sprite, NULL);
+    if (game->debug.display_enemies)
+        for (int i = 0; i < game->enemy_count; i++)
+            if (!game->enemies[i].invisible)
+                sfRenderWindow_drawSprite(game->window.render_window,
+                    game->enemies[i].sprite, NULL);
+    tiles_animations(game);
+    enemies_handler(game);
     character_handler(game);
 }
 
@@ -79,14 +88,17 @@ int main(int ac, char **av)
     if (ac > 1)
         return (usage(ac, av[1]));
     srand(time(NULL));
-    count_tiles(&game);
-    init_game(&game);
-    level_parsing(&game);
+    if (init(&game) == 84)
+        return (84);
     while (sfRenderWindow_isOpen(game.window.render_window)) {
         sfRenderWindow_clear(game.window.render_window, sfColor_fromRGB(92, 148, 252));
         game_handler(&game);
         view_handler(&game);
 	    sfRenderWindow_display(game.window.render_window);
+        if (game.mraio.pos.y > 1200) {
+            close_game(&game);
+            break;
+        }
         events_handler(&game);
     }
     sfRenderWindow_destroy(game.window.render_window);

@@ -7,10 +7,17 @@
 
 SRC	=	dev/save_pos.c \
 		parsing/get_position_in_tileset.c \
-		parsing/level_parsing.c \
+		parsing/get_data_enemy.c \
+		parsing/tiles_parsing.c \
+		parsing/enemies_parsing.c \
 		init/init.c \
 		src/view_handler.c \
-		character/character.c \
+		tiles/tiles_animations.c \
+		enemies/enemies_handler.c \
+		character/block_interactions.c \
+		character/character_animations.c \
+		character/character_movement.c \
+		character/character_handler.c \
 		src/close_game.c \
 		src/main.c
 

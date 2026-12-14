@@ -9,18 +9,22 @@ void destroy_mraio(mraio_t *mraio)
     sfRectangleShape_destroy(mraio->hitbox);
 }
 
-void destroy_tiles(game_t *game)
+void destroy_elements(game_t *game)
 {
     for (int i = 0; i < game->tile_count; i++)
         sfSprite_destroy(game->tiles[i].sprite);
     sfTexture_destroy(game->tileset);
     free(game->tiles);
+    for (int i = 0; i < game->enemy_count; i++)
+        sfSprite_destroy(game->enemies[i].sprite);
+    sfTexture_destroy(game->enemy_tileset);
+    free(game->enemies);
 }
 
 void close_game(game_t *game)
 {
     destroy_mraio(&game->mraio);
-    destroy_tiles(game);
+    destroy_elements(game);
     sfSprite_destroy(game->background.sprite);
     sfTexture_destroy(game->background.texture);
     sfView_destroy(game->window.view);

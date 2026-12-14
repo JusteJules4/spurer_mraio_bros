@@ -13,6 +13,7 @@
     #define GRAVITY_UP 1000.0f
     #define GRAVITY_DOWN 2600.0f
     #define MAX_FALL_SPD 650.0f
+    #define ENEMY_MAX_WALK_SPD 150.0f
 
 typedef enum {
     SMALL,
@@ -23,7 +24,7 @@ typedef enum {
 typedef enum {
     ALIVE,
     DEAD
-} mraio_state_t;
+} state_t;
 
 typedef struct {
     sfSprite *sprite;
@@ -38,7 +39,7 @@ typedef struct {
     sfClock *animation;
     sfClock *movement;
     mraio_powerup_t powerup;
-    mraio_state_t state;
+    state_t state;
     bool is_grounded;
     int direction;
 } mraio_t;
@@ -138,6 +139,73 @@ typedef enum {
     TILE_COUNT
 } tile_type_t;
 
+typedef struct {
+    sfSprite *sprite;
+    sfIntRect rect;
+    sfFloatRect bounds;
+    sfVector2f pos;
+    sfVector2f base_pos;
+    tile_type_t type;
+    bool collision;
+    bool interaction;
+    bool deadly;
+    bool invisible;
+    bool bottom_animate;
+    int frame;
+    sfClock *animation;
+    sfClock *movement;
+} tile_t;
+
+typedef enum {
+    GOOMBA,
+    BUZZY_BEETLE,
+    SQUID,
+    BULLET_BILL,
+    HAMMER,
+    GREEN_KOOPA_GROUND,
+    GREEN_KOOPA_FLY,
+    GREEN_PIRANHA,
+    LAKITU,
+    GREEN_CHEEP_CHEEP,
+    HAMMER_BRO,
+    KING_KOOPA,
+    RED_KOOPA_GROUND,
+    RED_KOOPA_FLY,
+    RED_PIRANHA,
+    SPINY_BALL,
+    SPINY,
+    RED_CHEEP_CHEEP,
+    FIREBALL,
+    ENEMY_COUNT
+} enemy_type_t;
+
+typedef struct {
+    sfSprite *sprite;
+    sfIntRect rect;
+    sfFloatRect bounds;
+    sfVector2f pos;
+    enemy_type_t type;
+    sfVector2f direction;
+    sfVector2f vel;
+    state_t state;
+    sfClock *animation;
+    sfClock *movement;
+    int frame;
+    int max_frames;
+    int death_frame;
+    bool is_grounded;
+    bool has_gravity;
+    bool invisible;
+} enemy_t;
+
+typedef struct {
+    bool display_mraio;
+    bool display_hitboxes;
+    bool display_background;
+    bool display_tiles;
+    bool display_enemies;
+} debug_t;
+
 typedef enum {
     OVERWORLD,
     UNDERGROUND,
@@ -148,31 +216,15 @@ typedef enum {
 } biome_t;
 
 typedef struct {
-    sfSprite *sprite;
-    sfIntRect rect;
-    sfFloatRect bounds;
-    sfVector2f pos;
-    tile_type_t type;
-    bool collision;
-    bool interaction;
-    bool deadly;
-    bool invisible;
-} tile_t;
-
-typedef struct {
-    bool display_mraio;
-    bool display_hitboxes;
-    bool display_background;
-    bool display_tiles;
-} debug_t;
-
-typedef struct {
     window_t window;
     background_t background;
     mraio_t mraio;
     sfTexture *tileset;
     tile_t *tiles;
     int tile_count;
+    sfTexture *enemy_tileset;
+    enemy_t *enemies;
+    int enemy_count;
     biome_t biome;
     unsigned int world;
     unsigned int level;
