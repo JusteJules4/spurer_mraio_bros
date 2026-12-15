@@ -3,17 +3,18 @@
 
     #include <CSFML/Graphics.h>
 
-    #define WALK_ACCEL 1000.0f
-    #define RUN_ACCEL 1500.0f
+    #define WALK_ACCEL 900.0f
+    #define RUN_ACCEL 1300.0f
     #define FRICTION 700.0f
     #define SKID_DECEL 1800.0f
     #define MAX_WALK_SPD 400.0f
     #define MAX_RUN_SPD 600.0f
-    #define JUMP_FORCE -750.0f
+    #define JUMP_FORCE -730.0f
     #define GRAVITY_UP 1000.0f
     #define GRAVITY_DOWN 2600.0f
     #define MAX_FALL_SPD 650.0f
-    #define ENEMY_MAX_WALK_SPD 150.0f
+    #define MAX_WALK_SPD_OTHER 150.0f
+    #define STAR_BOUNCE_SPD -820.0f
 
 typedef enum {
     SMALL,
@@ -51,6 +52,7 @@ typedef struct {
     sfVector2u size;
     sfView *view;
     float max_view_x;
+    sfFloatRect generation;
     bool cursor;
 } window_t;
 
@@ -69,6 +71,7 @@ typedef enum {
 } object_type_t;
 
 typedef enum {
+    HIDDEN,
     APPEARING,
     ACTIVE,
     COLLECTED
@@ -84,10 +87,11 @@ typedef struct {
     sfVector2f vel;
     object_state_t state;
     int frame;
+    int base;
     sfClock *animation;
     sfClock *movement;
-    bool is_moving;
-    bool only_animate;
+    bool move;
+    bool animate;
     bool is_grounded;
 } object_t;
 

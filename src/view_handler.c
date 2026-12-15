@@ -2,6 +2,10 @@
 
 bool block_view_x(game_t *game, sfVector2f *new_pos)
 {
+    if (game->mraio.pos.x <= game->window.max_view_x) {
+        new_pos->x = game->window.max_view_x;
+        return (true);
+    }
     if (game->mraio.pos.x + game->window.size.x / 2 <= game->window.size.x) {
         new_pos->x = game->window.size.x / 2;
         return (true);
@@ -28,8 +32,10 @@ void view_handler(game_t *game)
     bool block_x = block_view_x(game, &new_pos);
     bool block_y = block_view_y(game, &new_pos);
 
-    if (!block_x)
+    if (!block_x) {
         new_pos.x = game->mraio.pos.x;
+        game->window.max_view_x = game->mraio.pos.x;
+    }
     if (!block_y)
         new_pos.y = game->mraio.pos.y;
     sfView_setCenter(game->window.view, new_pos);

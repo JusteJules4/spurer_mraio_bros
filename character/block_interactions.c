@@ -15,6 +15,7 @@ void block_interaction(game_t *game, tile_t *tile)
         tile->invisible = false;
         tile->bottom_animate = true;
         tile->base_pos = tile->pos;
+        tile->contains.state = APPEARING;
         tile->type = SURPRISE_BLOCK_SOLID;
     }
     if (tile->type == BRICK_1) {
@@ -23,6 +24,7 @@ void block_interaction(game_t *game, tile_t *tile)
         if (game->mraio.powerup == BIG) {
             tile->interaction = false;
             tile->invisible = true;
+            tile->contains.state = APPEARING;
             tile->type = SURPRISE_BLOCK_SOLID;
         }
     }

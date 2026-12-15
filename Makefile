@@ -14,7 +14,9 @@ SRC	=	dev/save_pos.c \
 		init/init.c \
 		src/view_handler.c \
 		tiles/tiles_animations.c \
+		tiles/tiles_handler.c \
 		enemies/enemies_handler.c \
+		objects/objects_handler.c \
 		character/block_interactions.c \
 		character/character_animations.c \
 		character/character_movement.c \
@@ -29,7 +31,7 @@ NAME	=	mraio
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
-	clang -o $(NAME) $(OBJ) -Iinclude/ -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio
+	clang -o $(NAME) $(OBJ) -Iinclude/ -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio -Wall -Wextra
 
 clean:
 	rm -f $(OBJ)

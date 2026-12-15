@@ -40,14 +40,12 @@ void break_surprise_movement(tile_t *tile)
     }
 }
 
-void tiles_animations(game_t *game)
+void tiles_animations(tile_t *tile)
 {
-    for (int i = 0; i < game->tile_count; i++) {
-        if (!game->tiles[i].interaction || !game->tiles[i].collision)
-            continue;
-        if (game->tiles[i].type == SURPRISE_BLOCK)
-            surprise_animation(&game->tiles[i]);
-        if (game->tiles[i].bottom_animate)
-            break_surprise_movement(&game->tiles[i]);
-    }
+    if (!tile->interaction || !tile->collision)
+        return;
+    if (tile->type == SURPRISE_BLOCK)
+        surprise_animation(tile);
+    if (tile->bottom_animate)
+        break_surprise_movement(tile);
 }

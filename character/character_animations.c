@@ -21,18 +21,22 @@ void powerup_animation(mraio_t *mraio)
 {
     sfTime elapsed = sfClock_getElapsedTime(mraio->animation);
 
-    if (mraio->frame == 4 || mraio->frame == -1)
+    if (mraio->frame == 2 || mraio->frame == -1) {
         mraio->powerup_animate = false;
+        mraio->rect.position.y = 16;
+        mraio->vel = (sfVector2f){0.0f, 0.0f};
+        sfClock_restart(mraio->animation);
+        sfClock_restart(mraio->movement);
+        return;
+    }
     mraio->rect.position.y = 48;
     mraio->rect.size = (sfVector2i){16, 32};
-    if (sfTime_asSeconds(elapsed) >= 0.05) {
+    if (sfTime_asSeconds(elapsed) >= 0.1) {
         sfClock_restart(mraio->animation);
-        mraio->pos.y -= mraio->bounds.size.x;
         mraio->frame += 1;
-        mraio->rect.position.x = mraio->frame * mraio->size.x;
+        mraio->rect.position.x = mraio->frame * mraio->rect.size.x;
     }
     sfSprite_setTextureRect(mraio->sprite, mraio->rect);
-    sfSprite_setPosition(mraio->sprite, mraio->pos);
 }
 
 void animate_character(mraio_t *mraio)

@@ -38,7 +38,7 @@ void vertical_collision_enemy(game_t *game, enemy_t *enemy)
 
 void move_enemy(game_t *game, enemy_t *enemy, float dt)
 {
-    enemy->vel.x = enemy->direction.x * ENEMY_MAX_WALK_SPD;
+    enemy->vel.x = enemy->direction.x * MAX_WALK_SPD_OTHER;
     enemy->vel.y += GRAVITY_DOWN * dt;
     if (enemy->vel.y > MAX_FALL_SPD)
         enemy->vel.y = MAX_FALL_SPD;
@@ -91,5 +91,8 @@ void enemies_handler(game_t *game)
             sfClock_restart(game->enemies[i].movement);
         }
         animate_enemy(&game->enemies[i]);
+        if (game->debug.display_enemies && !game->enemies[i].invisible)
+            sfRenderWindow_drawSprite(game->window.render_window,
+                game->enemies[i].sprite, NULL);
     }
 }

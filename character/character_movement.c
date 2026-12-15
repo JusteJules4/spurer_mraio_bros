@@ -4,7 +4,29 @@
 
 void horizontal_collision(game_t *game)
 {
+    object_t *object;
+
     for (size_t i = 0; i < game->tile_count; i++) {
+        if (game->tiles[i].contains.type != OBJECT_COUNT
+            && rects_overlap(game->mraio.bounds, game->tiles[i].contains.bounds)
+            && game->tiles[i].contains.state == ACTIVE) {
+            object = &game->tiles[i].contains;
+            if (object->type == GROW_MUSHROOM && game->mraio.powerup == SMALL) {
+                game->mraio.powerup = BIG;
+                game->mraio.frame = 0;
+                game->mraio.powerup_animate = true;
+                game->mraio.vel = (sfVector2f){0.0f, 0.0f};
+                game->mraio.size = (sfVector2f){16.0f, 32.0f};
+                sfSprite_setOrigin(game->mraio.sprite,
+                    (sfVector2f){game->mraio.size.x / 2, game->mraio.size.y});
+                game->mraio.rect.position.x = 0;
+                game->mraio.bounds.size = (sfVector2f){16.0f * 3.7f, 32.0f * 3.7f};
+                game->mraio.bounds.position.y -= (16.0f * 3.7f);
+                sfSprite_setOrigin(game->mraio.sprite,
+                    (sfVector2f){game->mraio.size.x / 2, game->mraio.size.y});
+            }
+            object->state = COLLECTED;
+        }
         if (!rects_overlap(game->mraio.bounds, game->tiles[i].bounds))
             continue;
         if (game->mraio.vel.x > 0.0f && game->tiles[i].collision) {
@@ -112,9 +134,9 @@ void move_character(game_t *game, mraio_t *mraio, float dt)
 
 void change_direction(mraio_t *mraio)
 {
-    if (sfKeyboard_isKeyPressed(sfKeyLeft) && mraio->direction == 1)
+    if (mraio->vel.x < 0.0f && mraio->direction == 1)
         mraio->direction = -1;
-    if (sfKeyboard_isKeyPressed(sfKeyRight) && mraio->direction == -1)
+    if (mraio->vel.x > 0.0f && mraio->direction == -1)
         mraio->direction = 1;
     sfSprite_setScale(mraio->sprite, (sfVector2f){3.7 * mraio->direction, 3.7});
 }

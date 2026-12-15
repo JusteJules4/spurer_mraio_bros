@@ -14,6 +14,7 @@ int init_window(window_t *window)
     window->view = sfView_create();
     sfView_setSize(window->view, (sfVector2f){1280, 720});
     sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 165});
+    window->max_view_x = sfView_getCenter(window->view).x;
     sfRenderWindow_setView(window->render_window, window->view);
     return (0);
 }
@@ -43,10 +44,10 @@ void init_mraio(mraio_t *mraio)
     mraio->sprite = sfSprite_create(mraio->texture);
     mraio->size = (sfVector2f){16, 16};
     sfSprite_setScale(mraio->sprite, (sfVector2f){3.7, 3.7});
-    mraio->pos = (sfVector2f){8 * 3.7 + 8 * 16 * 3.7, 740};
+    mraio->pos = (sfVector2f){8 * 3.7 + 8 * 16 * 3.7, 13 * 16 * 3.7};
     sfSprite_setPosition(mraio->sprite, mraio->pos);
     sfSprite_setOrigin(mraio->sprite,
-        (sfVector2f){mraio->size.x / 2, mraio->size.y / 2});
+        (sfVector2f){mraio->size.x / 2, mraio->size.y});
     mraio->vel = (sfVector2f){0, 0};
     mraio->rect = (sfIntRect){{0, 0}, {16, 16}};
     sfSprite_setTextureRect(mraio->sprite, mraio->rect);

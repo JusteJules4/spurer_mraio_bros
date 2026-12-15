@@ -73,21 +73,8 @@ void game_handler(game_t *game)
     if (game->debug.display_background)
         sfRenderWindow_drawSprite(game->window.render_window,
             game->background.sprite, NULL);
-    if (game->debug.display_tiles)
-        for (int i = 0; i < game->tile_count; i++) {
-            if (!game->tiles[i].invisible)
-                sfRenderWindow_drawSprite(game->window.render_window,
-                    game->tiles[i].sprite, NULL);
-            if (game->debug.display_objects && game->tiles[i].contains.type != OBJECT_COUNT)
-                sfRenderWindow_drawSprite(game->window.render_window,
-                    game->tiles[i].contains.sprite, NULL);
-        }
-    if (game->debug.display_enemies)
-        for (int i = 0; i < game->enemy_count; i++)
-            if (!game->enemies[i].invisible)
-                sfRenderWindow_drawSprite(game->window.render_window,
-                    game->enemies[i].sprite, NULL);
-    tiles_animations(game);
+    objects_handler(game);
+    tiles_handler(game);
     enemies_handler(game);
     character_handler(game);
 }

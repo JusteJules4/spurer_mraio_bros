@@ -84,6 +84,8 @@ void get_contained_object(game_t *game, tile_t *tile,
     object->movement = sfClock_create();
     sfSprite_setScale(object->sprite, (sfVector2f){3.7, 3.7});
     sfSprite_setPosition(object->sprite, object->pos);
+    object->bounds = sfSprite_getGlobalBounds(object->sprite);
+    object->bounds.size = tile->bounds.size;
     sfSprite_setTextureRect(object->sprite, object->rect);
 }
 
@@ -104,10 +106,6 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     tile->invisible = atoi(strtok(NULL, " \n"));
     tile->bottom_animate = false;
     object_id = strtok(NULL, " \n");
-    if ((tile->type == SURPRISE_BLOCK || tile->type == BRICK_1) && object_id)
-        get_contained_object(game, tile, &tile->contains, object_id);
-    else
-        tile->contains.type = OBJECT_COUNT;
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {
         tile->pos.x += 8.0f * 3.7f;
@@ -116,6 +114,10 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     }
     sfSprite_setPosition(tile->sprite, tile->pos);
     tile->bounds = sfSprite_getGlobalBounds(tile->sprite);
+    if ((tile->type == SURPRISE_BLOCK || tile->type == BRICK_1) && object_id)
+        get_contained_object(game, tile, &tile->contains, object_id);
+    else
+        tile->contains.type = OBJECT_COUNT;
     tile->frame = 0;
     tile->animation = sfClock_create();
     tile->movement = sfClock_create();
