@@ -59,6 +59,7 @@ void init_mraio(mraio_t *mraio)
     mraio->frame = 0;
     mraio->direction = 1;
     mraio->is_grounded = true;
+    mraio->powerup_animate = false;
 }
 
 int init_game(game_t *game)
@@ -69,6 +70,7 @@ int init_game(game_t *game)
     init_mraio(&game->mraio);
     game->tileset = sfTexture_createFromFile("assets/sprites/tileset.png", NULL);
     game->enemy_tileset = sfTexture_createFromFile("assets/sprites/enemies.png", NULL);
+    game->object_tileset = sfTexture_createFromFile("assets/sprites/objects.png", NULL);
     game->biome = OVERWORLD;
     game->world = 1;
     game->level = 1;
@@ -77,6 +79,7 @@ int init_game(game_t *game)
     game->debug.display_background = false;
     game->debug.display_tiles = true;
     game->debug.display_enemies = true;
+    game->debug.display_objects = true;
     return (0);
 }
 

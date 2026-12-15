@@ -1,4 +1,4 @@
-# ID TILE_NAME POS(x, y) collision interaction deadly invisible
+# ID TILE_NAME POS(x, y) collision interaction deadly invisible contains (if surprise_block)
 
 # LINE 1
 0 cracked_block 0 14 1 0 0 0
@@ -723,11 +723,11 @@
 # LINE 6
 0 invisible_wall -1 9 1 0 0 1
 
-72 surprise_block 16 9 1 1 0 0
+72 surprise_block 16 9 1 1 0 0 0
 1 brick_1 20 9 1 1 0 0
-72 surprise_block 21 9 1 1 0 0
+72 surprise_block 21 9 1 1 0 0 1
 1 brick_1 22 9 1 1 0 0
-72 surprise_block 23 9 1 1 0 0
+72 surprise_block 23 9 1 1 0 0 0
 1 brick_1 24 9 1 1 0 0
 
 36 pipe_head_left 46 9 1 0 0 0
@@ -737,17 +737,17 @@
 37 pipe_head_right 58 9 1 0 0 0
 
 1 brick_1 77 9 1 1 0 0
-72 surprise_block 78 9 1 1 0 0
+72 surprise_block 78 9 1 1 0 0 2
 1 brick_1 79 9 1 1 0 0
 
 1 brick_1 94 9 1 1 0 0
 
 1 brick_1 100 9 1 1 0 0
-1 brick_1 101 9 1 1 0 0
+1 brick_1 101 9 1 1 0 0 3
 
-72 surprise_block 106 9 1 1 0 0
-72 surprise_block 109 9 1 1 0 0
-72 surprise_block 112 9 1 1 0 0
+72 surprise_block 106 9 1 1 0 0 0
+72 surprise_block 109 9 1 1 0 0 0
+72 surprise_block 112 9 1 1 0 0 0
 
 1 brick_1 118 9 1 1 0 0
 
@@ -764,7 +764,7 @@
 
 1 brick_1 168 9 1 1 0 0
 1 brick_1 169 9 1 1 0 0
-72 surprise_block 170 9 1 1 0 0
+72 surprise_block 170 9 1 1 0 0 0
 1 brick_1 171 9 1 1 0 0
 
 8 solid_block_2 184 9 1 0 0 0
@@ -786,7 +786,7 @@
 # LINE 7
 0 invisible_wall -1 8 1 0 0 1
 
-72 surprise_block 64 8 1 1 0 1
+72 surprise_block 64 8 1 1 0 1 4
 
 8 solid_block_2 185 8 1 0 0 0
 8 solid_block_2 186 8 1 0 0 0
@@ -831,7 +831,7 @@
 # LINE 10
 0 invisible_wall -1 5 1 0 0 1
 
-72 surprise_block 22 5 1 1 0 0
+72 surprise_block 22 5 1 1 0 0 0
 
 1 brick_1 80 5 1 1 0 0
 1 brick_1 81 5 1 1 0 0
@@ -845,17 +845,17 @@
 1 brick_1 91 5 1 1 0 0
 1 brick_1 92 5 1 1 0 0
 1 brick_1 93 5 1 1 0 0
-72 surprise_block 94 5 1 1 0 0
+72 surprise_block 94 5 1 1 0 0 0
 
-72 surprise_block 109 5 1 1 0 0
+72 surprise_block 109 5 1 1 0 0 0
 
 1 brick_1 121 5 1 1 0 0
 1 brick_1 122 5 1 1 0 0
 1 brick_1 123 5 1 1 0 0
 
 1 brick_1 128 5 1 1 0 0
-72 surprise_block 129 5 1 1 0 0
-72 surprise_block 130 5 1 1 0 0
+72 surprise_block 129 5 1 1 0 0 0
+72 surprise_block 130 5 1 1 0 0 0
 1 brick_1 131 5 1 1 0 0
 
 8 solid_block_2 188 5 1 0 0 0

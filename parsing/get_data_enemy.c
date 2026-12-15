@@ -1,5 +1,4 @@
 #include "../include/game.h"
-#include <stdio.h>
 
 void get_data_enemy(enemy_t *enemy, biome_t biome)
 {

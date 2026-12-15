@@ -15,6 +15,19 @@ void character_handler(game_t *game)
     sfVector2f origin;
     sfVector2f scale;
 
+    if (game->mraio.powerup == SMALL) {
+        game->mraio.rect.size.y = 16;
+        game->mraio.rect.position.y = 0;
+        game->mraio.bounds.size.y = 16 * 3.7;
+    }
+    if (game->mraio.powerup == BIG) {
+        game->mraio.rect.size.y = 32;
+        game->mraio.rect.position.y = 16;
+        game->mraio.bounds.size.y = 32 * 3.7;
+    }
+    sfSprite_setTextureRect(game->mraio.sprite, game->mraio.rect);
+    if (game->mraio.powerup_animate)
+        powerup_animation(&game->mraio);
     if (dt >= 0.01f && game->mraio.state == ALIVE) {
         move_character(game, &game->mraio, dt);
         sfClock_restart(game->mraio.movement);

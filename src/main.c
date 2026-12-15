@@ -24,6 +24,13 @@ void key_pressed_handler(game_t *game, sfEvent *event)
         game->debug.display_enemies = !game->debug.display_enemies;
     if (event->key.code == sfKeyB)
         game->debug.display_background = !game->debug.display_background;
+    if (event->key.code == sfKeyO)
+        game->debug.display_objects = !game->debug.display_objects;
+    if (event->key.code == sfKeyY) {
+        game->mraio.powerup = (game->mraio.powerup + 1) % 2;
+        game->mraio.frame = 0;
+        game->mraio.powerup_animate = true;
+    }
     if (event->key.code == sfKeyEscape)
         close_game(game);
 }
@@ -67,10 +74,14 @@ void game_handler(game_t *game)
         sfRenderWindow_drawSprite(game->window.render_window,
             game->background.sprite, NULL);
     if (game->debug.display_tiles)
-        for (int i = 0; i < game->tile_count; i++)
+        for (int i = 0; i < game->tile_count; i++) {
             if (!game->tiles[i].invisible)
                 sfRenderWindow_drawSprite(game->window.render_window,
                     game->tiles[i].sprite, NULL);
+            if (game->debug.display_objects && game->tiles[i].contains.type != OBJECT_COUNT)
+                sfRenderWindow_drawSprite(game->window.render_window,
+                    game->tiles[i].contains.sprite, NULL);
+        }
     if (game->debug.display_enemies)
         for (int i = 0; i < game->enemy_count; i++)
             if (!game->enemies[i].invisible)

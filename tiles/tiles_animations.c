@@ -32,11 +32,19 @@ void break_surprise_movement(tile_t *tile)
         tile->pos.y = tile->base_pos.y - 4 * height * progress * (1 - progress);
         sfSprite_setPosition(tile->sprite, tile->pos);
     }
+    if (sfTime_asSeconds(mov_elapsed) > duration) {
+        if (tile->type == SURPRISE_BLOCK_SOLID)
+            tile->interaction = false;
+        if (tile->invisible)
+            tile->collision = false;
+    }
 }
 
 void tiles_animations(game_t *game)
 {
     for (int i = 0; i < game->tile_count; i++) {
+        if (!game->tiles[i].interaction || !game->tiles[i].collision)
+            continue;
         if (game->tiles[i].type == SURPRISE_BLOCK)
             surprise_animation(&game->tiles[i]);
         if (game->tiles[i].bottom_animate)

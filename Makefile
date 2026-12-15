@@ -8,6 +8,7 @@
 SRC	=	dev/save_pos.c \
 		parsing/get_position_in_tileset.c \
 		parsing/get_data_enemy.c \
+		parsing/get_data_object.c \
 		parsing/tiles_parsing.c \
 		parsing/enemies_parsing.c \
 		init/init.c \

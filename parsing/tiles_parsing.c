@@ -20,7 +20,7 @@ void allocate_tiles(game_t *game)
 static int verify_line(char *line)
 {
     char *el = NULL;
-    int i = 0;
+    int id;
 
     if (!line)
         return (0);
@@ -29,14 +29,16 @@ static int verify_line(char *line)
         return (0);
     if (atoi(el) < 0 || atoi(el) >= TILE_COUNT)
         return (0);
-    i++;
-    for (i; i < 8; i++) {
+    id = atoi(el);
+    for (int i = 1; i < 9; i++) {
         el = strtok(NULL, " \n");
-        if (!el)
+        if (!el && i < 8)
             return (0);
         if ((i == 2 || i == 3) && atoi(el) < -1)
             return (0);
         if ((i >= 4 && i <= 7) && (atoi(el) != 0 && atoi(el) != 1))
+            return (0);
+        if (id == SURPRISE_BLOCK && i == 8 && el && atoi(el) >= OBJECT_COUNT)
             return (0);
     }
     return (1);
@@ -72,8 +74,23 @@ void count_tiles(game_t *game)
     printf("Tile count: %d\n", game->tile_count);
 }
 
+void get_contained_object(game_t *game, tile_t *tile,
+    object_t *object, char *object_id)
+{
+    object->type = atoi(object_id);
+    object->sprite = sfSprite_create(game->object_tileset);
+    get_data_object(tile, object, game->biome);
+    object->animation = sfClock_create();
+    object->movement = sfClock_create();
+    sfSprite_setScale(object->sprite, (sfVector2f){3.7, 3.7});
+    sfSprite_setPosition(object->sprite, object->pos);
+    sfSprite_setTextureRect(object->sprite, object->rect);
+}
+
 void add_tile(game_t *game, tile_t *tile, char *line)
 {
+    char *object_id;
+
     tile->sprite = sfSprite_create(game->tileset);
     tile->type = atoi(strtok(line, " \n"));
     tile->rect = (sfIntRect){get_position_in_tileset(tile->type, game->biome), {16, 16}};
@@ -86,6 +103,11 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     tile->deadly = atoi(strtok(NULL, " \n"));
     tile->invisible = atoi(strtok(NULL, " \n"));
     tile->bottom_animate = false;
+    object_id = strtok(NULL, " \n");
+    if ((tile->type == SURPRISE_BLOCK || tile->type == BRICK_1) && object_id)
+        get_contained_object(game, tile, &tile->contains, object_id);
+    else
+        tile->contains.type = OBJECT_COUNT;
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {
         tile->pos.x += 8.0f * 3.7f;

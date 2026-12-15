@@ -18,7 +18,7 @@
 typedef enum {
     SMALL,
     BIG,
-    FIRE_FLOWER
+    FIRE
 } mraio_powerup_t;
 
 typedef enum {
@@ -41,6 +41,7 @@ typedef struct {
     mraio_powerup_t powerup;
     state_t state;
     bool is_grounded;
+    bool powerup_animate;
     int direction;
 } mraio_t;
 
@@ -57,6 +58,38 @@ typedef struct {
     sfSprite *sprite;
     sfTexture *texture;
 } background_t;
+
+typedef enum {
+    COIN_COLLECT,
+    GROW_MUSHROOM,
+    FIRE_FLOWER,
+    STAR,
+    LIFE_MUSHROOM,
+    OBJECT_COUNT
+} object_type_t;
+
+typedef enum {
+    APPEARING,
+    ACTIVE,
+    COLLECTED
+} object_state_t;
+
+typedef struct {
+    sfSprite *sprite;
+    sfIntRect rect;
+    sfFloatRect bounds;
+    sfVector2f pos;
+    object_type_t type;
+    sfVector2f direction;
+    sfVector2f vel;
+    object_state_t state;
+    int frame;
+    sfClock *animation;
+    sfClock *movement;
+    bool is_moving;
+    bool only_animate;
+    bool is_grounded;
+} object_t;
 
 typedef enum {
     CRACKED_BLOCK,
@@ -154,6 +187,7 @@ typedef struct {
     int frame;
     sfClock *animation;
     sfClock *movement;
+    object_t contains;
 } tile_t;
 
 typedef enum {
@@ -204,6 +238,7 @@ typedef struct {
     bool display_background;
     bool display_tiles;
     bool display_enemies;
+    bool display_objects;
 } debug_t;
 
 typedef enum {
@@ -225,6 +260,9 @@ typedef struct {
     sfTexture *enemy_tileset;
     enemy_t *enemies;
     int enemy_count;
+    sfTexture *object_tileset;
+    object_t *objects;
+    int object_count;
     biome_t biome;
     unsigned int world;
     unsigned int level;

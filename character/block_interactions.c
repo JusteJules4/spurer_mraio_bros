@@ -12,7 +12,6 @@ bool rects_overlap(sfFloatRect a, sfFloatRect b)
 void block_interaction(game_t *game, tile_t *tile)
 {
     if (tile->type == SURPRISE_BLOCK) {
-        tile->interaction = false;
         tile->invisible = false;
         tile->bottom_animate = true;
         tile->base_pos = tile->pos;
@@ -23,7 +22,7 @@ void block_interaction(game_t *game, tile_t *tile)
         tile->base_pos = tile->pos;
         if (game->mraio.powerup == BIG) {
             tile->interaction = false;
-            tile->invisible = false;
+            tile->invisible = true;
             tile->type = SURPRISE_BLOCK_SOLID;
         }
     }

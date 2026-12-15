@@ -11,7 +11,26 @@ void death_animation(mraio_t *mraio)
             mraio->pos.y += 6;
             sfClock_restart(mraio->movement);
         }
-    mraio->rect.position.x = 6 * mraio->size.x;
+    mraio->rect.position = (sfVector2i){6 * mraio->size.x, 0};
+    mraio->rect.size = (sfVector2i){16, 16};
+    sfSprite_setTextureRect(mraio->sprite, mraio->rect);
+    sfSprite_setPosition(mraio->sprite, mraio->pos);
+}
+
+void powerup_animation(mraio_t *mraio)
+{
+    sfTime elapsed = sfClock_getElapsedTime(mraio->animation);
+
+    if (mraio->frame == 4 || mraio->frame == -1)
+        mraio->powerup_animate = false;
+    mraio->rect.position.y = 48;
+    mraio->rect.size = (sfVector2i){16, 32};
+    if (sfTime_asSeconds(elapsed) >= 0.05) {
+        sfClock_restart(mraio->animation);
+        mraio->pos.y -= mraio->bounds.size.x;
+        mraio->frame += 1;
+        mraio->rect.position.x = mraio->frame * mraio->size.x;
+    }
     sfSprite_setTextureRect(mraio->sprite, mraio->rect);
     sfSprite_setPosition(mraio->sprite, mraio->pos);
 }
@@ -21,20 +40,17 @@ void animate_character(mraio_t *mraio)
     sfTime elapsed = sfClock_getElapsedTime(mraio->animation);
     bool run = sfKeyboard_isKeyPressed(sfKeyLShift);
     float time = run ? 0.1 : 0.15;
-    int max_frames;
 
     if (mraio->state == DEAD) {
         death_animation(mraio);
         return;
     }
-    if (mraio->powerup == SMALL)
-        max_frames = 3;
     if (sfTime_asSeconds(elapsed) >= time && mraio->state == ALIVE) {
         sfClock_restart(mraio->animation);
         if (mraio->vel.y != 0)
             mraio->frame = 5;
         else if (mraio->vel.x != 0)
-            mraio->frame = (mraio->frame + 1) % max_frames + 1;
+            mraio->frame = (mraio->frame + 1) % 3 + 1;
         else
             mraio->frame = 0;
         mraio->rect.position.x = mraio->frame * mraio->size.x;
