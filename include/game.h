@@ -53,16 +53,9 @@ typedef struct {
     sfVector2u size;
     sfView *view;
     float max_view_x;
-    sfVector2f view_pos;
     sfFloatRect generation;
-    sfRectangleShape *gen;
     bool cursor;
 } window_t;
-
-typedef struct {
-    sfSprite *sprite;
-    sfTexture *texture;
-} background_t;
 
 typedef enum {
     COIN_COLLECT,
@@ -244,7 +237,6 @@ typedef struct {
 typedef struct {
     bool display_mraio;
     bool display_hitboxes;
-    bool display_background;
     bool display_tiles;
     bool display_enemies;
     bool display_objects;
@@ -261,7 +253,6 @@ typedef enum {
 
 typedef struct {
     window_t window;
-    background_t background;
     mraio_t mraio;
     sfTexture *tileset;
     tile_t *tiles;

@@ -13,27 +13,11 @@ int init_window(window_t *window)
     sfRenderWindow_setMouseCursorVisible(window->render_window, false);
     window->view = sfView_create();
     sfView_setSize(window->view, (sfVector2f){1280, 720});
-    window->view_pos = (sfVector2f){window->size.x / 2, window->size.y / 2 + 165};
-    sfView_setCenter(window->view, window->view_pos);
+    sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 165});
     window->max_view_x = sfView_getCenter(window->view).x;
     sfRenderWindow_setView(window->render_window, window->view);
     window->generation = (sfFloatRect){sfView_getCenter(window->view), {1500, 900}};
-    window->gen = sfRectangleShape_create();
-    sfRectangleShape_setPosition(window->gen, window->generation.position);
-    sfRectangleShape_setSize(window->gen, window->generation.size);
-    sfRectangleShape_setFillColor(window->gen, sfTransparent);
-    sfRectangleShape_setOutlineColor(window->gen, sfBlack);
-    sfRectangleShape_setOutlineThickness(window->gen, 2);
-    // sfView_zoom(window->view, 1.5);
     return (0);
-}
-
-void init_background(background_t *background)
-{
-    background->texture =
-        sfTexture_createFromFile("assets/sprites/background2.png", NULL);
-    background->sprite = sfSprite_create(background->texture);
-    sfSprite_setScale(background->sprite, (sfVector2f){3.7, 3.7});
 }
 
 void create_hitbox(sfFloatRect *bounds, sfRectangleShape **hitbox)
@@ -76,7 +60,6 @@ int init_game(game_t *game)
 {
     if (init_window(&game->window) == 84)
         return (84);
-    init_background(&game->background);
     init_mraio(&game->mraio);
     game->tileset = sfTexture_createFromFile("assets/sprites/tileset.png", NULL);
     game->enemy_tileset = sfTexture_createFromFile("assets/sprites/enemies.png", NULL);
@@ -86,7 +69,6 @@ int init_game(game_t *game)
     game->level = 1;
     game->debug.display_mraio = true;
     game->debug.display_hitboxes = false;
-    game->debug.display_background = false;
     game->debug.display_tiles = true;
     game->debug.display_enemies = true;
     game->debug.display_objects = true;

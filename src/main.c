@@ -22,8 +22,6 @@ void key_pressed_handler(game_t *game, sfEvent *event)
         game->debug.display_tiles = !game->debug.display_tiles;
     if (event->key.code == sfKeyE)
         game->debug.display_enemies = !game->debug.display_enemies;
-    if (event->key.code == sfKeyB)
-        game->debug.display_background = !game->debug.display_background;
     if (event->key.code == sfKeyO)
         game->debug.display_objects = !game->debug.display_objects;
     if (event->key.code == sfKeyY) {
@@ -70,9 +68,6 @@ int usage(int ac, char *arg)
 
 void game_handler(game_t *game)
 {
-    if (game->debug.display_background)
-        sfRenderWindow_drawSprite(game->window.render_window,
-            game->background.sprite, NULL);
     objects_handler(game);
     tiles_handler(game);
     enemies_handler(game);
