@@ -22,9 +22,13 @@ void tiles_handler(game_t *game)
             && game->tiles[i].contains.state != COLLECTED && game->tiles[i].contains.state != HIDDEN)
             sfRenderWindow_drawSprite(game->window.render_window,
                 game->tiles[i].contains.sprite, NULL);
-        tiles_animations(&game->tiles[i]);
+        tiles_animations(&game->tiles[i], game->global_tiles_anim, game->global_tiles_frame);
         if (game->debug.display_tiles && !game->tiles[i].invisible)
             sfRenderWindow_drawSprite(game->window.render_window,
                 game->tiles[i].sprite, NULL);
+    }
+    if (sfTime_asSeconds(sfClock_getElapsedTime(game->global_tiles_anim)) >= 0.2) {
+        sfClock_restart(game->global_tiles_anim);
+        game->global_tiles_frame += 1;
     }
 }

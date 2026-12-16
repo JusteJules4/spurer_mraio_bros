@@ -46,6 +46,14 @@ void move_character(game_t *game, mraio_t *mraio, float dt)
     horizontal_collision(game);
     mraio->bounds.position.y += mraio->vel.y * dt;
     vertical_collision(game);
+    if (game->mraio.bounds.position.x <= 0) {
+        game->mraio.bounds.position.x = 0;
+        mraio->vel.x = 0.0f;
+    }
+    if (game->mraio.bounds.position.x >= 198 * 16 * 3.7) {
+        game->mraio.bounds.position.x = 198 * 16 * 3.7;
+        mraio->vel.x = 0.0f;
+    }
     mraio->pos = mraio->bounds.position;
 }
 

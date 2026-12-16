@@ -48,13 +48,20 @@ void enemies_collision(game_t *game)
             || game->enemies[i].state == DEAD)
             continue;
         if (game->mraio.vel.y > 0.0f || game->mraio.powerup == INVINCIBLE) {
-            game->mraio.bounds.position.y = game->enemies[i].bounds.position.y - game->mraio.bounds.size.y;
             game->enemies[i].state = DEAD;
-            game->mraio.vel.y = JUMP_FORCE;
+            if (game->mraio.powerup != INVINCIBLE) {
+                game->mraio.bounds.position.y = game->enemies[i].bounds.position.y - game->mraio.bounds.size.y;
+                game->mraio.vel.y = JUMP_FORCE;
+            }
         } else {
+            if (game->mraio.powerup > SMALL) {
+                game->mraio.powerup -= 1;
+                continue;
+            }
             game->mraio.state = DEAD;
             game->mraio.bounds.position.y += 16.0f * 3.7f;
             game->mraio.pos = game->mraio.bounds.position;
+            sfSprite_setPosition(game->mraio.sprite, game->mraio.pos);
         }
     }
 }

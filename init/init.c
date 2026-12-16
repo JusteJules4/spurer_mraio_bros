@@ -72,6 +72,11 @@ int init_game(game_t *game)
     game->debug.display_tiles = true;
     game->debug.display_enemies = true;
     game->debug.display_objects = true;
+    game->global_enemies_anim = sfClock_create();
+    game->global_enemies_frame = 0;
+    game->global_tiles_anim = sfClock_create();
+    game->global_tiles_frame = 0;
+    game->timer = sfClock_create();
     return (0);
 }
 

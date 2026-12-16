@@ -1,6 +1,6 @@
+#include <stdio.h>
 #include "../include/game.h"
 #include "../include/my.h"
-#include <stdio.h>
 
 void horizontal_collision_enemy(game_t *game, enemy_t *enemy)
 {
@@ -47,6 +47,10 @@ void move_enemy(game_t *game, enemy_t *enemy, float dt)
     horizontal_collision_enemy(game, enemy);
     enemy->bounds.position.y += enemy->vel.y * dt;
     vertical_collision_enemy(game, enemy);
+    if (enemy->bounds.position.x < 0) {
+        enemy->bounds.position.x = 0;
+        enemy->direction.x *= -1;
+    }
     enemy->pos = enemy->bounds.position;
 }
 
@@ -60,18 +64,16 @@ void death_animation_enemy(enemy_t *enemy)
     sfSprite_setTextureRect(enemy->sprite, enemy->rect);
 }
 
-void animate_enemy(enemy_t *enemy)
+void animate_enemy(enemy_t *enemy, sfClock *global_anim, int frame)
 {
-    sfTime elapsed = sfClock_getElapsedTime(enemy->animation);
+    sfTime elapsed = sfClock_getElapsedTime(global_anim);
 
     if (enemy->state == DEAD) {
         death_animation_enemy(enemy);
         return;
     }
     if (sfTime_asSeconds(elapsed) >= 0.12 && enemy->state == ALIVE) {
-        sfClock_restart(enemy->animation);
-        enemy->frame = (enemy->frame + 1) % enemy->max_frames;
-        enemy->rect.position.x = enemy->frame * enemy->rect.size.x;
+        enemy->rect.position.x = (frame % enemy->max_frames) * enemy->rect.size.x;
         sfSprite_setTextureRect(enemy->sprite, enemy->rect);
     }
 }
@@ -102,9 +104,13 @@ void enemies_handler(game_t *game)
             sfSprite_setPosition(game->enemies[i].sprite, game->enemies[i].pos);
             sfClock_restart(game->enemies[i].movement);
         }
-        animate_enemy(&game->enemies[i]);
+        animate_enemy(&game->enemies[i], game->global_enemies_anim, game->global_enemies_frame);
         if (game->debug.display_enemies && !game->enemies[i].invisible)
             sfRenderWindow_drawSprite(game->window.render_window,
                 game->enemies[i].sprite, NULL);
+    }
+    if (sfTime_asSeconds(sfClock_getElapsedTime(game->global_enemies_anim)) >= 0.12) {
+        sfClock_restart(game->global_enemies_anim);
+        game->global_enemies_frame += 1;
     }
 }

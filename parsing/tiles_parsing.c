@@ -109,9 +109,9 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     object_id = strtok(NULL, " \n");
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {
-        tile->pos.x += 8.0f * 3.7f;
+        sfSprite_setTexture(tile->sprite, game->object_tileset, false);
+        tile->pos.x -= 8.0f * 3.7f;
         tile->pos.y += 1.0f * 3.7f;
-        sfSprite_setScale(tile->sprite, (sfVector2f){-3.7, 3.7});
     }
     sfSprite_setPosition(tile->sprite, tile->pos);
     tile->bounds = sfSprite_getGlobalBounds(tile->sprite);

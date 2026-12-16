@@ -58,7 +58,7 @@ void vertical_collision_object(game_t *game, object_t *object)
 
 void object_movement(game_t *game, object_t *object, float dt)
 {
-    object->vel.x = object->direction.x * MAX_WALK_SPD_OTHER;
+    object->vel.x = object->direction.x * MAX_WALK_SPD_OTHER * 1.5f;
     object->vel.y += GRAVITY_DOWN * dt;
     if (object->vel.y > MAX_FALL_SPD)
         object->vel.y = MAX_FALL_SPD;
@@ -66,6 +66,10 @@ void object_movement(game_t *game, object_t *object, float dt)
     horizontal_collision_object(game, object);
     object->bounds.position.y += object->vel.y * dt;
     vertical_collision_object(game, object);
+    if (object->bounds.position.x < 0) {
+        object->bounds.position.x = 0;
+        object->direction.x *= -1;
+    }
     object->pos = object->bounds.position;
 }
 

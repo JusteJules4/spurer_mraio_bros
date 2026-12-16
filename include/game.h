@@ -186,6 +186,7 @@ typedef struct {
     bool bottom_animate;
     bool in_frame;
     int frame;
+    sfSprite *particles[4];
     sfClock *animation;
     sfClock *movement;
     object_t contains;
@@ -257,9 +258,13 @@ typedef struct {
     sfTexture *tileset;
     tile_t *tiles;
     int tile_count;
+    sfClock *global_tiles_anim;
+    int global_tiles_frame;
     sfTexture *enemy_tileset;
     enemy_t *enemies;
     int enemy_count;
+    sfClock *global_enemies_anim;
+    int global_enemies_frame;
     sfTexture *object_tileset;
     object_t *objects;
     int object_count;
@@ -267,6 +272,7 @@ typedef struct {
     unsigned int world;
     unsigned int level;
     debug_t debug;
+    sfClock *timer;
 } game_t;
 
 #endif /* GAME_H_ */

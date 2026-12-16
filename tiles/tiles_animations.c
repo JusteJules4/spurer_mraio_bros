@@ -1,18 +1,17 @@
 #include "../include/game.h"
 #include "../include/my.h"
 
-void surprise_animation(tile_t *tile)
+void surprise_animation(tile_t *tile, sfClock *global_anim, int frame)
 {
-    sfTime elapsed = sfClock_getElapsedTime(tile->animation);
-    float time = tile->frame == 0 ? 0.5 : 0.2;
+    sfTime elapsed = sfClock_getElapsedTime(global_anim);
 
-    if (sfTime_asSeconds(elapsed) >= time) {
-        sfClock_restart(tile->animation);
-        tile->frame = (tile->frame + 1) % 4;
-        if (tile->frame == 3)
+    if (sfTime_asSeconds(elapsed) >= 0.2) {
+        if ((frame % 5) == 3)
             tile->rect.position.x = tile->rect.size.x;
+        else if ((frame % 5) == 4)
+            tile->rect.position.x = 0;
         else
-            tile->rect.position.x = tile->frame * tile->rect.size.x;
+            tile->rect.position.x = (frame % 5) * tile->rect.size.x;
         sfSprite_setTextureRect(tile->sprite, tile->rect);
     }
 }
@@ -40,12 +39,17 @@ void break_surprise_movement(tile_t *tile)
     }
 }
 
-void tiles_animations(tile_t *tile)
+void break_brick_animation(tile_t *tile)
+{
+
+}
+
+void tiles_animations(tile_t *tile, sfClock *global_anim, int frame)
 {
     if (!tile->interaction || !tile->collision)
         return;
     if (tile->type == SURPRISE_BLOCK)
-        surprise_animation(tile);
+        surprise_animation(tile, global_anim, frame);
     if (tile->bottom_animate)
         break_surprise_movement(tile);
 }

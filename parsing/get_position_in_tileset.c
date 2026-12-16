@@ -1,5 +1,4 @@
 #include "../include/game.h"
-#include <stdio.h>
 
 sfVector2i overworld_tileset(tile_type_t type)
 {
@@ -48,8 +47,6 @@ sfVector2i overworld_tileset(tile_type_t type)
             return (sfVector2i){0, 368};
         if (type == AXE)
             return (sfVector2i){0, 384};
-        if (type == FLAG)
-            return (sfVector2i){304, 384};
     }
 }
 
@@ -107,6 +104,8 @@ sfVector2i underground_tileset(tile_type_t type)
 
 sfVector2i get_position_in_tileset(tile_type_t type, biome_t biome)
 {
+    if (type == FLAG)
+        return (sfVector2i){192, (biome * 48) + 16};
     if (biome == OVERWORLD)
         return overworld_tileset(type);
     if (biome == UNDERGROUND)
