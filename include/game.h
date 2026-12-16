@@ -17,6 +17,13 @@
     #define STAR_BOUNCE_SPD -820.0f
 
 typedef enum {
+    TOP,
+    BOTTOM,
+    LEFT,
+    RIGHT
+} collision_type_t;
+
+typedef enum {
     SMALL,
     BIG,
     FIRE,
@@ -42,8 +49,11 @@ typedef struct {
     sfClock *movement;
     mraio_powerup_t powerup;
     state_t state;
+    sfVector2f saved_pos;
     bool is_grounded;
     bool powerup_animate;
+    bool pipe_animate;
+    bool moving;
     int direction;
 } mraio_t;
 
@@ -212,6 +222,7 @@ typedef enum {
     SPINY,
     RED_CHEEP_CHEEP,
     FIREBALL,
+    KOOPA_SHELL,
     ENEMY_COUNT
 } enemy_type_t;
 
@@ -233,6 +244,7 @@ typedef struct {
     bool has_gravity;
     bool invisible;
     bool in_frame;
+    bool moving;
 } enemy_t;
 
 typedef struct {

@@ -59,6 +59,8 @@ void move_character(game_t *game, mraio_t *mraio, float dt)
 
 void change_direction(mraio_t *mraio)
 {
+    if (!mraio->moving)
+        return;
     if (sfKeyboard_isKeyPressed(sfKeyLeft) && mraio->direction == 1)
         mraio->direction = -1;
     if (sfKeyboard_isKeyPressed(sfKeyRight) && mraio->direction == -1)

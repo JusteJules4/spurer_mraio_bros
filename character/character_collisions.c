@@ -11,7 +11,7 @@ void object_collision(mraio_t *mraio, object_t *object)
         mraio->powerup = BIG;
         mraio->frame = 0;
         mraio->powerup_animate = true;
-        mraio->vel = (sfVector2f){0.0f, 0.0f};
+        mraio->moving = false;
         mraio->size = (sfVector2f){16.0f, 32.0f};
         sfSprite_setOrigin(mraio->sprite,
             (sfVector2f){mraio->size.x / 2, mraio->size.y});
@@ -24,6 +24,7 @@ void object_collision(mraio_t *mraio, object_t *object)
     if (object->type == FIRE_FLOWER && mraio->powerup != FIRE) {
         mraio->frame = 0;
         mraio->powerup_animate = true;
+        mraio->moving = false;
         mraio->vel = (sfVector2f){0.0f, 0.0f};
         mraio->size = (sfVector2f){16.0f, 32.0f};
         sfSprite_setOrigin(mraio->sprite,
@@ -48,11 +49,25 @@ void enemies_collision(game_t *game)
             || game->enemies[i].state == DEAD)
             continue;
         if (game->mraio.vel.y > 0.0f || game->mraio.powerup == INVINCIBLE) {
-            game->enemies[i].state = DEAD;
+            if (game->enemies[i].type == KOOPA_SHELL) {
+                game->enemies[i].direction.x = ((game->mraio.pos.x -
+                    game->enemies[i].pos.x) < 0) ? 1 : -1;
+                game->enemies[i].moving = !game->enemies[i].moving;
+            }
+            else if (game->enemies[i].type == GREEN_KOOPA_GROUND || game->enemies[i].type == GREEN_KOOPA_FLY
+                || game->enemies[i].type == RED_KOOPA_GROUND || game->enemies[i].type == RED_KOOPA_FLY) {
+                game->enemies[i].type = KOOPA_SHELL;
+                game->enemies[i].frame = game->enemies[i].death_frame;
+                game->enemies[i].rect.position.x = game->enemies[i].frame * game->enemies[i].rect.size.x;
+                sfSprite_setTextureRect(game->enemies[i].sprite, game->enemies[i].rect);
+                game->enemies[i].moving = false;
+            } else
+                game->enemies[i].state = DEAD;
             if (game->mraio.powerup != INVINCIBLE) {
                 game->mraio.bounds.position.y = game->enemies[i].bounds.position.y - game->mraio.bounds.size.y;
                 game->mraio.vel.y = JUMP_FORCE;
             }
+            sfClock_restart(game->enemies[i].animation);
         } else {
             if (game->mraio.powerup > SMALL) {
                 game->mraio.powerup -= 1;
@@ -96,8 +111,10 @@ void vertical_collision(game_t *game)
                 && !game->tiles[i].invisible) {
                 game->mraio.bounds.position.y = game->tiles[i].bounds.position.y - game->mraio.bounds.size.y;
                 game->mraio.is_grounded = true;
+                if (game->tiles[i].interaction && sfKeyboard_isKeyPressed(sfKeyDown))
+                    block_interaction(game, &game->tiles[i], TOP);
         } else if (game->mraio.vel.y < 0.0f) {
-            block_interaction(game, &game->tiles[i]);
+            block_interaction(game, &game->tiles[i], BOTTOM);
             if (game->tiles[i].collision)
                 game->mraio.bounds.position.y = game->tiles[i].bounds.position.y + game->tiles[i].bounds.size.y;
         }

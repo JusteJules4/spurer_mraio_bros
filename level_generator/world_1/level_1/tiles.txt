@@ -716,8 +716,8 @@
 36 pipe_head_left 46 9 1 0 0 0
 37 pipe_head_right 47 9 1 0 0 0
 
-36 pipe_head_left 57 9 1 0 0 0
-37 pipe_head_right 58 9 1 0 0 0
+36 pipe_head_left 57 9 1 1 0 0
+37 pipe_head_right 58 9 1 1 0 0
 
 1 brick_1 77 9 1 1 0 0
 72 surprise_block 78 9 1 1 0 0 2

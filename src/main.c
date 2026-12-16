@@ -24,11 +24,6 @@ void key_pressed_handler(game_t *game, sfEvent *event)
         game->debug.display_enemies = !game->debug.display_enemies;
     if (event->key.code == sfKeyO)
         game->debug.display_objects = !game->debug.display_objects;
-    if (event->key.code == sfKeyY) {
-        game->mraio.powerup = (game->mraio.powerup + 1) % 2;
-        game->mraio.frame = 0;
-        game->mraio.powerup_animate = true;
-    }
     if (event->key.code == sfKeyEscape)
         close_game(game);
 }
@@ -88,6 +83,8 @@ int main(int ac, char **av)
         game_handler(&game);
         view_handler(&game);
 	    sfRenderWindow_display(game.window.render_window);
+        if (sfTime_asSeconds(sfClock_getElapsedTime(game.timer)) >= 500)
+            game.mraio.state = DEAD;
         if (game.mraio.pos.y > 1200) {
             close_game(&game);
             break;

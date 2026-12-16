@@ -13,10 +13,10 @@ int init_window(window_t *window)
     sfRenderWindow_setMouseCursorVisible(window->render_window, false);
     window->view = sfView_create();
     sfView_setSize(window->view, (sfVector2f){1280, 720});
-    sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 165});
+    sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 150});
     window->max_view_x = sfView_getCenter(window->view).x;
     sfRenderWindow_setView(window->render_window, window->view);
-    window->generation = (sfFloatRect){sfView_getCenter(window->view), {1500, 900}};
+    window->generation = (sfFloatRect){{sfView_getCenter(window->view).x, 0}, {1500, 900}};
     return (0);
 }
 
@@ -54,6 +54,7 @@ void init_mraio(mraio_t *mraio)
     mraio->direction = 1;
     mraio->is_grounded = true;
     mraio->powerup_animate = false;
+    mraio->moving = true;
 }
 
 int init_game(game_t *game)

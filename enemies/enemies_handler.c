@@ -39,7 +39,11 @@ void vertical_collision_enemy(game_t *game, enemy_t *enemy)
 
 void move_enemy(game_t *game, enemy_t *enemy, float dt)
 {
-    enemy->vel.x = enemy->direction.x * MAX_WALK_SPD_OTHER;
+    float mult = enemy->type == KOOPA_SHELL ? 3 : 1;
+
+    if (!enemy->moving || !game->mraio.moving)
+        return;
+    enemy->vel.x = enemy->direction.x * MAX_WALK_SPD_OTHER * mult;
     enemy->vel.y += GRAVITY_DOWN * dt;
     if (enemy->vel.y > MAX_FALL_SPD)
         enemy->vel.y = MAX_FALL_SPD;
@@ -68,6 +72,8 @@ void animate_enemy(enemy_t *enemy, sfClock *global_anim, int frame)
 {
     sfTime elapsed = sfClock_getElapsedTime(global_anim);
 
+    if (enemy->type == KOOPA_SHELL)
+        return;
     if (enemy->state == DEAD) {
         death_animation_enemy(enemy);
         return;
