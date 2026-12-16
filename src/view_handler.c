@@ -26,6 +26,11 @@ bool block_view_y(game_t *game, sfVector2f *new_pos)
     return (false);
 }
 
+void update_generation(game_t *game)
+{
+
+}
+
 void view_handler(game_t *game)
 {
     sfVector2f new_pos;
@@ -39,5 +44,11 @@ void view_handler(game_t *game)
     if (!block_y)
         new_pos.y = game->mraio.pos.y;
     sfView_setCenter(game->window.view, new_pos);
+    game->window.view_pos = new_pos;
     sfRenderWindow_setView(game->window.render_window, game->window.view);
+    game->window.generation.position = (sfVector2f){
+        new_pos.x - (game->window.generation.size.x / 2),
+        new_pos.y - (game->window.generation.size.y / 2)};
+    sfRectangleShape_setPosition(game->window.gen, game->window.generation.position);
+    sfRenderWindow_drawRectangleShape(game->window.render_window, game->window.gen, NULL);
 }

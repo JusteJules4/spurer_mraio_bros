@@ -105,6 +105,7 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     tile->deadly = atoi(strtok(NULL, " \n"));
     tile->invisible = atoi(strtok(NULL, " \n"));
     tile->bottom_animate = false;
+    tile->in_frame = false;
     object_id = strtok(NULL, " \n");
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {

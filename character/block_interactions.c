@@ -21,8 +21,9 @@ void block_interaction(game_t *game, tile_t *tile)
     if (tile->type == BRICK_1) {
         tile->bottom_animate = true;
         tile->base_pos = tile->pos;
-        if (game->mraio.powerup == BIG) {
+        if (game->mraio.powerup != SMALL) {
             tile->interaction = false;
+            tile->collision = false;
             tile->invisible = true;
             tile->contains.state = APPEARING;
             tile->type = SURPRISE_BLOCK_SOLID;

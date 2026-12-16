@@ -1,4 +1,5 @@
 #include <math.h>
+#include <stdio.h>
 #include "../include/game.h"
 #include "../include/my.h"
 
@@ -8,15 +9,35 @@ void update_hitbox(sfFloatRect *bounds, sfRectangleShape **hitbox)
     sfRectangleShape_setSize(*hitbox, bounds->size);
 }
 
+void collisions(game_t *game)
+{
+    for (int i = 0; i < game->tile_count; i++)
+        object_collision(&game->mraio, &game->tiles[i].contains);
+    enemies_collision(game);
+}
+
+void display_mraio(game_t *game)
+{
+    if (game->debug.display_mraio)
+        sfRenderWindow_drawSprite(game->window.render_window,
+            game->mraio.sprite, NULL);
+    if (game->debug.display_hitboxes)
+        sfRenderWindow_drawRectangleShape(game->window.render_window,
+            game->mraio.hitbox, NULL);
+}
+
 void character_handler(game_t *game)
 {
-    sfTime elapsed = sfClock_getElapsedTime(game->mraio.movement);
-    float dt = sfTime_asSeconds(elapsed);
+    sfTime elapsed;
+    float dt;
     sfVector2f origin;
     sfVector2f scale;
 
     if (game->mraio.powerup_animate)
         powerup_animation(&game->mraio);
+    collisions(game);
+    elapsed = sfClock_getElapsedTime(game->mraio.movement);
+    dt = sfTime_asSeconds(elapsed);
     if (dt >= 0.01f && game->mraio.state == ALIVE && !game->mraio.powerup_animate) {
         move_character(game, &game->mraio, dt);
         sfClock_restart(game->mraio.movement);
@@ -32,10 +53,5 @@ void character_handler(game_t *game)
         animate_character(&game->mraio);
         change_direction(&game->mraio);
     }
-    if (game->debug.display_mraio)
-        sfRenderWindow_drawSprite(game->window.render_window,
-            game->mraio.sprite, NULL);
-    if (game->debug.display_hitboxes)
-        sfRenderWindow_drawRectangleShape(game->window.render_window,
-            game->mraio.hitbox, NULL);
+    display_mraio(game);
 }

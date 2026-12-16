@@ -19,6 +19,7 @@ SRC	=	dev/save_pos.c \
 		objects/objects_handler.c \
 		character/block_interactions.c \
 		character/character_animations.c \
+		character/character_collisions.c \
 		character/character_movement.c \
 		character/character_handler.c \
 		src/close_game.c \

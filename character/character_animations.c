@@ -20,21 +20,21 @@ void death_animation(mraio_t *mraio)
 void powerup_animation(mraio_t *mraio)
 {
     sfTime elapsed = sfClock_getElapsedTime(mraio->animation);
+    int animation_frames[10] = {0, 1, 0, 1, 0, 1, 2, 0, 1, 2};
 
-    if (mraio->frame == 2 || mraio->frame == -1) {
-        mraio->powerup_animate = false;
-        mraio->rect.position.y = 16;
-        mraio->vel = (sfVector2f){0.0f, 0.0f};
-        sfClock_restart(mraio->animation);
-        sfClock_restart(mraio->movement);
-        return;
-    }
     mraio->rect.position.y = 48;
     mraio->rect.size = (sfVector2i){16, 32};
-    if (sfTime_asSeconds(elapsed) >= 0.1) {
+    if (sfTime_asSeconds(elapsed) >= 0.075) {
         sfClock_restart(mraio->animation);
         mraio->frame += 1;
-        mraio->rect.position.x = mraio->frame * mraio->rect.size.x;
+        if (mraio->frame == 10 || mraio->frame == -1) {
+            mraio->powerup_animate = false;
+            mraio->rect.position.y = 16;
+            mraio->vel = (sfVector2f){0.0f, 0.0f};
+            sfClock_restart(mraio->movement);
+            return;
+        }
+        mraio->rect.position.x = animation_frames[mraio->frame] * mraio->rect.size.x;
     }
     sfSprite_setTextureRect(mraio->sprite, mraio->rect);
 }

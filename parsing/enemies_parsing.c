@@ -111,6 +111,7 @@ void add_enemy(game_t *game, enemy_t *enemy, char *line)
     enemy->is_grounded = true;
     enemy->has_gravity = true;
     enemy->invisible = false;
+    enemy->in_frame = false;
     enemy->vel = (sfVector2f){0, 0};
     enemy->state = ALIVE;
 }

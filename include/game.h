@@ -19,7 +19,8 @@
 typedef enum {
     SMALL,
     BIG,
-    FIRE
+    FIRE,
+    INVINCIBLE
 } mraio_powerup_t;
 
 typedef enum {
@@ -52,7 +53,9 @@ typedef struct {
     sfVector2u size;
     sfView *view;
     float max_view_x;
+    sfVector2f view_pos;
     sfFloatRect generation;
+    sfRectangleShape *gen;
     bool cursor;
 } window_t;
 
@@ -188,6 +191,7 @@ typedef struct {
     bool deadly;
     bool invisible;
     bool bottom_animate;
+    bool in_frame;
     int frame;
     sfClock *animation;
     sfClock *movement;
@@ -234,6 +238,7 @@ typedef struct {
     bool is_grounded;
     bool has_gravity;
     bool invisible;
+    bool in_frame;
 } enemy_t;
 
 typedef struct {

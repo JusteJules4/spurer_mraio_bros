@@ -1,9 +1,10 @@
 #include "../include/game.h"
 #include "../include/my.h"
+#include <stdio.h>
 
 void horizontal_collision_enemy(game_t *game, enemy_t *enemy)
 {
-    for (size_t i = 0; i < game->tile_count; i++) {
+    for (int i = 0; i < game->tile_count; i++) {
         if (!rects_overlap(enemy->bounds, game->tiles[i].bounds)
             || !game->tiles[i].collision)
             continue;
@@ -21,7 +22,7 @@ void vertical_collision_enemy(game_t *game, enemy_t *enemy)
 {
     enemy->is_grounded = false;
 
-    for (size_t i = 0; i < game->tile_count; i++) {
+    for (int i = 0; i < game->tile_count; i++) {
         if (!rects_overlap(enemy->bounds, game->tiles[i].bounds)
             || !game->tiles[i].collision)
             continue;
@@ -75,13 +76,24 @@ void animate_enemy(enemy_t *enemy)
     }
 }
 
+void verify_enemy_in_frame(enemy_t *enemy, sfFloatRect *generation)
+{
+    if (sfFloatRect_intersects(&enemy->bounds, generation, NULL)) {
+        enemy->in_frame = true;
+        sfClock_restart(enemy->animation);
+        sfClock_restart(enemy->movement);
+    }
+}
+
 void enemies_handler(game_t *game)
 {
     sfTime mov_elapsed;
     float dt;
 
     for (int i = 0; i < game->enemy_count; i++) {
-        if (game->enemies[i].invisible)
+        if (!game->enemies[i].in_frame)
+            verify_enemy_in_frame(&game->enemies[i], &game->window.generation);
+        if (game->enemies[i].invisible || !game->enemies[i].in_frame)
             continue;
         mov_elapsed = sfClock_getElapsedTime(game->enemies[i].movement);
         dt = sfTime_asSeconds(mov_elapsed);

@@ -13,9 +13,18 @@ int init_window(window_t *window)
     sfRenderWindow_setMouseCursorVisible(window->render_window, false);
     window->view = sfView_create();
     sfView_setSize(window->view, (sfVector2f){1280, 720});
-    sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 165});
+    window->view_pos = (sfVector2f){window->size.x / 2, window->size.y / 2 + 165};
+    sfView_setCenter(window->view, window->view_pos);
     window->max_view_x = sfView_getCenter(window->view).x;
     sfRenderWindow_setView(window->render_window, window->view);
+    window->generation = (sfFloatRect){sfView_getCenter(window->view), {1500, 900}};
+    window->gen = sfRectangleShape_create();
+    sfRectangleShape_setPosition(window->gen, window->generation.position);
+    sfRectangleShape_setSize(window->gen, window->generation.size);
+    sfRectangleShape_setFillColor(window->gen, sfTransparent);
+    sfRectangleShape_setOutlineColor(window->gen, sfBlack);
+    sfRectangleShape_setOutlineThickness(window->gen, 2);
+    // sfView_zoom(window->view, 1.5);
     return (0);
 }
 
