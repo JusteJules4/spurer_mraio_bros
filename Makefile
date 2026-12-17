@@ -6,6 +6,7 @@
 ##
 
 SRC	=	dev/save_pos.c \
+		parsing/data_parsing.c \
 		parsing/get_position_in_tileset.c \
 		parsing/get_data_enemy.c \
 		parsing/get_data_object.c \

@@ -280,6 +280,7 @@ typedef struct {
     sfTexture *object_tileset;
     object_t *objects;
     int object_count;
+    int flag_tile_x;
     biome_t biome;
     unsigned int world;
     unsigned int level;

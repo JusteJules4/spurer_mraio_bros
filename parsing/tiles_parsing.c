@@ -110,6 +110,7 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {
         sfSprite_setTexture(tile->sprite, game->object_tileset, false);
+        game->flag_tile_x = tile->pos.x / (16.0f * 3.7f);
         tile->pos.x -= 8.0f * 3.7f;
         tile->pos.y += 1.0f * 3.7f;
     }

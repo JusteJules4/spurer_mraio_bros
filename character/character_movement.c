@@ -50,8 +50,8 @@ void move_character(game_t *game, mraio_t *mraio, float dt)
         game->mraio.bounds.position.x = game->window.max_view_x - game->window.size.x / 2;
         mraio->vel.x = 0.0f;
     }
-    if (game->mraio.bounds.position.x >= 198 * 16 * 3.7) {
-        game->mraio.bounds.position.x = 198 * 16 * 3.7;
+    if (game->mraio.bounds.position.x >= game->flag_tile_x * 16 * 3.7) {
+        game->mraio.bounds.position.x = game->flag_tile_x * 16 * 3.7;
         mraio->vel.x = 0.0f;
     }
     mraio->pos = mraio->bounds.position;

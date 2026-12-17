@@ -37,7 +37,6 @@ void init_mraio(mraio_t *mraio)
     mraio->sprite = sfSprite_create(mraio->texture);
     mraio->size = (sfVector2f){16, 16};
     sfSprite_setScale(mraio->sprite, (sfVector2f){3.7, 3.7});
-    mraio->pos = (sfVector2f){8 * 3.7 + 8 * 16 * 3.7, 13 * 16 * 3.7};
     sfSprite_setPosition(mraio->sprite, mraio->pos);
     sfSprite_setOrigin(mraio->sprite,
         (sfVector2f){mraio->size.x / 2, mraio->size.y});
@@ -65,7 +64,6 @@ int init_game(game_t *game)
     game->tileset = sfTexture_createFromFile("assets/sprites/tileset.png", NULL);
     game->enemy_tileset = sfTexture_createFromFile("assets/sprites/enemies.png", NULL);
     game->object_tileset = sfTexture_createFromFile("assets/sprites/objects.png", NULL);
-    game->biome = SNOW;
     game->world = 1;
     game->level = 1;
     game->debug.display_mraio = true;
@@ -83,6 +81,7 @@ int init_game(game_t *game)
 
 int init(game_t *game)
 {
+    data_parsing(game);
     count_tiles(game);
     count_enemies(game);
     if (init_game(game) == 84)

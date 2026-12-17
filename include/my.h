@@ -2,6 +2,7 @@
     #define MY_H_
 
 void save_pos(game_t *game);
+void data_parsing(game_t *game);
 void count_tiles(game_t *game);
 void count_enemies(game_t *game);
 sfVector2i get_position_in_tileset(tile_type_t type, biome_t biome);

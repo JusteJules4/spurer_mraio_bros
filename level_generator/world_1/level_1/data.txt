@@ -1,0 +1,4 @@
+world 1
+level 1
+biome 0 overworld
+mraio 8 13
