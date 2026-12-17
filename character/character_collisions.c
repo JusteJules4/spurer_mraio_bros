@@ -59,6 +59,8 @@ void enemies_collision(game_t *game)
                 game->enemies[i].type = KOOPA_SHELL;
                 game->enemies[i].frame = game->enemies[i].death_frame;
                 game->enemies[i].rect.position.x = game->enemies[i].frame * game->enemies[i].rect.size.x;
+                if (game->biome < MUSHROOM)
+                    game->enemies[i].rect.position.x += 128 * game->biome;
                 sfSprite_setTextureRect(game->enemies[i].sprite, game->enemies[i].rect);
                 game->enemies[i].moving = false;
             } else

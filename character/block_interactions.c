@@ -26,19 +26,20 @@ void block_interaction(game_t *game, tile_t *tile, collision_type_t type)
         sfSprite_setTextureRect(tile->sprite, tile->rect);
     }
     if (tile->type == BRICK_1 && type == BOTTOM) {
+        if (!tile->bottom_animate)
+            tile->base_pos = tile->pos;
         tile->bottom_animate = true;
-        tile->base_pos = tile->pos;
         if (game->mraio.powerup != SMALL) {
             tile->interaction = false;
             tile->collision = false;
             tile->invisible = true;
             tile->contains.state = APPEARING;
             tile->type = SURPRISE_BLOCK_SOLID;
+            tile->rect.position = get_position_in_tileset(tile->type, game->biome);
+            sfSprite_setTextureRect(tile->sprite, tile->rect);
         }
         sfClock_restart(tile->animation);
         sfClock_restart(tile->movement);
-        tile->rect.position = get_position_in_tileset(tile->type, game->biome);
-        sfSprite_setTextureRect(tile->sprite, tile->rect);
     }
     if ((tile->type == PIPE_HEAD_LEFT || tile->type == PIPE_HEAD_RIGHT) && type == TOP) {
         game->mraio.moving = false;

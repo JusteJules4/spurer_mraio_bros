@@ -58,28 +58,46 @@ void move_enemy(game_t *game, enemy_t *enemy, float dt)
     enemy->pos = enemy->bounds.position;
 }
 
-void death_animation_enemy(enemy_t *enemy)
+void death_animation_enemy(biome_t biome, enemy_t *enemy)
 {
     sfTime anim_elapsed = sfClock_getElapsedTime(enemy->animation);
+    int biome_skip = biome;
 
+    if (biome == MUSHROOM || biome == SNOW)
+        biome_skip = 0;
+    if (enemy->type <= HAMMER)
+        biome_skip *= 48;
+    else if (enemy->type <= KING_KOOPA)
+        biome_skip *= 128;
+    else
+        biome_skip *= 0;
     if (sfTime_asSeconds(anim_elapsed) >= 0.75)
         enemy->invisible = true;
-    enemy->rect.position.x = enemy->death_frame * enemy->rect.size.x;
+    enemy->rect.position.x = biome_skip + enemy->death_frame * enemy->rect.size.x;
     sfSprite_setTextureRect(enemy->sprite, enemy->rect);
 }
 
-void animate_enemy(enemy_t *enemy, sfClock *global_anim, int frame)
+void animate_enemy(biome_t biome, enemy_t *enemy, sfClock *global_anim, int frame)
 {
     sfTime elapsed = sfClock_getElapsedTime(global_anim);
+    int biome_skip = biome;
 
     if (enemy->type == KOOPA_SHELL)
         return;
     if (enemy->state == DEAD) {
-        death_animation_enemy(enemy);
+        death_animation_enemy(biome, enemy);
         return;
     }
+    if (biome == MUSHROOM || biome == SNOW)
+        biome_skip = 0;
+    if (enemy->type <= HAMMER)
+        biome_skip *= 48;
+    else if (enemy->type <= KING_KOOPA)
+        biome_skip *= 128;
+    else
+        biome_skip *= 0;
     if (sfTime_asSeconds(elapsed) >= 0.12 && enemy->state == ALIVE) {
-        enemy->rect.position.x = (frame % enemy->max_frames) * enemy->rect.size.x;
+        enemy->rect.position.x = biome_skip + (frame % enemy->max_frames) * enemy->rect.size.x;
         sfSprite_setTextureRect(enemy->sprite, enemy->rect);
     }
 }
@@ -110,7 +128,7 @@ void enemies_handler(game_t *game)
             sfSprite_setPosition(game->enemies[i].sprite, game->enemies[i].pos);
             sfClock_restart(game->enemies[i].movement);
         }
-        animate_enemy(&game->enemies[i], game->global_enemies_anim, game->global_enemies_frame);
+        animate_enemy(game->biome, &game->enemies[i], game->global_enemies_anim, game->global_enemies_frame);
         if (game->debug.display_enemies && !game->enemies[i].invisible)
             sfRenderWindow_drawSprite(game->window.render_window,
                 game->enemies[i].sprite, NULL);

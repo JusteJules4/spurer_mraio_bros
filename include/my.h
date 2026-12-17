@@ -12,7 +12,7 @@ void enemies_parsing(game_t *game);
 int init(game_t *game);
 void view_handler(game_t *game);
 bool rects_overlap(sfFloatRect a, sfFloatRect b);
-void tiles_animations(tile_t *tile, sfClock *global_anim, int frame);
+void tiles_animations(game_t *game, tile_t *tile, sfClock *global_anim, int frame);
 void tiles_handler(game_t *game);
 void enemies_handler(game_t *game);
 void objects_handler(game_t *game);

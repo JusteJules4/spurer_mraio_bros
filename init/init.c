@@ -65,7 +65,7 @@ int init_game(game_t *game)
     game->tileset = sfTexture_createFromFile("assets/sprites/tileset.png", NULL);
     game->enemy_tileset = sfTexture_createFromFile("assets/sprites/enemies.png", NULL);
     game->object_tileset = sfTexture_createFromFile("assets/sprites/objects.png", NULL);
-    game->biome = OVERWORLD;
+    game->biome = SNOW;
     game->world = 1;
     game->level = 1;
     game->debug.display_mraio = true;

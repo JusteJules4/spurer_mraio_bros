@@ -22,7 +22,7 @@ void tiles_handler(game_t *game)
             && game->tiles[i].contains.state != COLLECTED && game->tiles[i].contains.state != HIDDEN)
             sfRenderWindow_drawSprite(game->window.render_window,
                 game->tiles[i].contains.sprite, NULL);
-        tiles_animations(&game->tiles[i], game->global_tiles_anim, game->global_tiles_frame);
+        tiles_animations(game, &game->tiles[i], game->global_tiles_anim, game->global_tiles_frame);
         if (game->debug.display_tiles && !game->tiles[i].invisible)
             sfRenderWindow_drawSprite(game->window.render_window,
                 game->tiles[i].sprite, NULL);
