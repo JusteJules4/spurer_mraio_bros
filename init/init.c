@@ -15,6 +15,7 @@ int init_window(window_t *window)
     sfView_setSize(window->view, (sfVector2f){1280, 720});
     sfView_setCenter(window->view, (sfVector2f){window->size.x / 2, window->size.y / 2 + 150});
     window->max_view_x = sfView_getCenter(window->view).x;
+    window->fix_camera = false;
     sfRenderWindow_setView(window->render_window, window->view);
     window->generation = (sfFloatRect){{sfView_getCenter(window->view).x, 0}, {1500, 900}};
     return (0);

@@ -36,7 +36,7 @@ void character_handler(game_t *game)
     if (game->mraio.powerup_animate)
         powerup_animation(&game->mraio);
     if (game->mraio.pipe_animate)
-        pipe_animation(&game->mraio);
+        pipe_animation(game, &game->mraio);
     collisions(game);
     elapsed = sfClock_getElapsedTime(game->mraio.movement);
     dt = sfTime_asSeconds(elapsed);

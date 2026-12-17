@@ -63,6 +63,13 @@ int usage(int ac, char *arg)
 
 void game_handler(game_t *game)
 {
+    sfColor bg_color;
+
+    if (game->biome == OVERWORLD)
+        bg_color = OVERWORLD_BG_COLOR;
+    if (game->biome == UNDERGROUND)
+        bg_color = UNDERGROUND_BG_COLOR;
+    sfRenderWindow_clear(game->window.render_window, bg_color);
     objects_handler(game);
     tiles_handler(game);
     enemies_handler(game);
@@ -79,16 +86,15 @@ int main(int ac, char **av)
     if (init(&game) == 84)
         return (84);
     while (sfRenderWindow_isOpen(game.window.render_window)) {
-        sfRenderWindow_clear(game.window.render_window, sfColor_fromRGB(92, 148, 252));
         game_handler(&game);
         view_handler(&game);
 	    sfRenderWindow_display(game.window.render_window);
         if (sfTime_asSeconds(sfClock_getElapsedTime(game.timer)) >= 500)
             game.mraio.state = DEAD;
-        if (game.mraio.pos.y > 1200) {
-            close_game(&game);
-            break;
-        }
+        // if (game.mraio.pos.y > 1200) {
+        //     close_game(&game);
+        //     break;
+        // }
         events_handler(&game);
     }
     sfRenderWindow_destroy(game.window.render_window);

@@ -24,7 +24,7 @@ void enemies_collision(game_t *game);
 void horizontal_collision(game_t *game);
 void vertical_collision(game_t *game);
 void move_character(game_t *game, mraio_t *mraio, float dt);
-void pipe_animation(mraio_t *mraio);
+void pipe_animation(game_t *game, mraio_t *mraio);
 void powerup_animation(mraio_t *mraio);
 void animate_character(mraio_t *mraio);
 void character_handler(game_t *game);

@@ -17,7 +17,7 @@ void death_animation(mraio_t *mraio)
     sfSprite_setPosition(mraio->sprite, mraio->pos);
 }
 
-void pipe_animation(mraio_t *mraio)
+void pipe_animation(game_t *game, mraio_t *mraio)
 {
     sfTime elapsed = sfClock_getElapsedTime(mraio->movement);
 
@@ -27,8 +27,18 @@ void pipe_animation(mraio_t *mraio)
         mraio->pos = mraio->bounds.position;
         sfSprite_setPosition(mraio->sprite, mraio->pos);
         if (mraio->pos.y > mraio->saved_pos.y) {
-            mraio->pipe_animate = false;
             mraio->vel = (sfVector2f){0.0f, 0.0f};
+            mraio->bounds.position.x = mraio->tp_pos.x * 16.0f * 3.7f;
+            mraio->bounds.position.y = mraio->tp_pos.y * 16.0f * 3.7f;
+            mraio->pos = mraio->bounds.position;
+            mraio->pipe_animate = false;
+            mraio->moving = true;
+            game->biome = game->biome_change;
+            sfView_setCenter(game->window.view, (sfVector2f){
+                game->window.camera_pos.x * 16.0f * 3.7f,
+                game->window.camera_pos.y * 16.0f * 3.7f});
+            sfRenderWindow_setView(game->window.render_window, game->window.view);
+            game->window.fix_camera = true;
             return;
         }
     }

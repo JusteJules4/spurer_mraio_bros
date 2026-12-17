@@ -91,7 +91,7 @@ void get_contained_object(game_t *game, tile_t *tile,
 
 void add_tile(game_t *game, tile_t *tile, char *line)
 {
-    char *object_id;
+    char *next_el;
 
     tile->sprite = sfSprite_create(game->tileset);
     tile->type = atoi(strtok(line, " \n"));
@@ -106,7 +106,7 @@ void add_tile(game_t *game, tile_t *tile, char *line)
     tile->invisible = atoi(strtok(NULL, " \n"));
     tile->bottom_animate = false;
     tile->in_frame = false;
-    object_id = strtok(NULL, " \n");
+    next_el = strtok(NULL, " \n");
     sfSprite_setScale(tile->sprite, (sfVector2f){3.7, 3.7});
     if (tile->type == FLAG) {
         sfSprite_setTexture(tile->sprite, game->object_tileset, false);
@@ -114,10 +114,19 @@ void add_tile(game_t *game, tile_t *tile, char *line)
         tile->pos.x -= 8.0f * 3.7f;
         tile->pos.y += 1.0f * 3.7f;
     }
+    if ((tile->type == PIPE_HEAD_LEFT || tile->type == PIPE_HEAD_RIGHT
+        || tile->type == PIPE_HEAD_LEFT_GROUND || tile->type == PIPE_HEAD_RIGHT_GROUND)
+        && tile->interaction) {
+        tile->tp_pos.x = atoi(next_el);
+        tile->tp_pos.y = atoi(strtok(NULL, " \n"));
+        tile->biome_change = atoi(strtok(NULL, " \n"));
+        tile->camera_pos.x = atoi(strtok(NULL, " \n"));
+        tile->camera_pos.y = atoi(strtok(NULL, " \n"));
+    }
     sfSprite_setPosition(tile->sprite, tile->pos);
     tile->bounds = sfSprite_getGlobalBounds(tile->sprite);
-    if ((tile->type == SURPRISE_BLOCK || tile->type == BRICK_1) && object_id)
-        get_contained_object(game, tile, &tile->contains, object_id);
+    if ((tile->type == SURPRISE_BLOCK || tile->type == BRICK_1) && next_el)
+        get_contained_object(game, tile, &tile->contains, next_el);
     else
         tile->contains.type = OBJECT_COUNT;
     tile->frame = 0;

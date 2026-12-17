@@ -50,5 +50,8 @@ void block_interaction(game_t *game, tile_t *tile, collision_type_t type)
         sfSprite_setPosition(game->mraio.sprite, game->mraio.pos);
         game->mraio.pipe_animate = true;
         game->mraio.saved_pos = tile->pos;
+        game->mraio.tp_pos = tile->tp_pos;
+        game->biome_change = tile->biome_change;
+        game->window.camera_pos = tile->camera_pos;
     }
 }

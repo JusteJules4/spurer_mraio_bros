@@ -16,6 +16,18 @@
     #define MAX_WALK_SPD_OTHER 150.0f
     #define STAR_BOUNCE_SPD -820.0f
 
+    #define OVERWORLD_BG_COLOR sfColor_fromRGB(92, 148, 252)
+    #define UNDERGROUND_BG_COLOR sfColor_fromRGB(0, 0, 0)
+
+typedef enum {
+    OVERWORLD,
+    UNDERGROUND,
+    CASTLE,
+    UNDERWATER,
+    MUSHROOM,
+    SNOW
+} biome_t;
+
 typedef enum {
     TOP,
     BOTTOM,
@@ -55,6 +67,7 @@ typedef struct {
     bool pipe_animate;
     bool moving;
     int direction;
+    sfVector2f tp_pos;
 } mraio_t;
 
 typedef struct {
@@ -65,6 +78,8 @@ typedef struct {
     float max_view_x;
     sfFloatRect generation;
     bool cursor;
+    bool fix_camera;
+    sfVector2f camera_pos;
 } window_t;
 
 typedef enum {
@@ -196,6 +211,9 @@ typedef struct {
     bool bottom_animate;
     bool in_frame;
     int frame;
+    biome_t biome_change;
+    sfVector2f tp_pos;
+    sfVector2f camera_pos;
     sfSprite *particles[4];
     sfClock *animation;
     sfClock *movement;
@@ -255,15 +273,6 @@ typedef struct {
     bool display_objects;
 } debug_t;
 
-typedef enum {
-    OVERWORLD,
-    UNDERGROUND,
-    CASTLE,
-    UNDERWATER,
-    MUSHROOM,
-    SNOW
-} biome_t;
-
 typedef struct {
     window_t window;
     mraio_t mraio;
@@ -282,6 +291,7 @@ typedef struct {
     int object_count;
     int flag_tile_x;
     biome_t biome;
+    biome_t biome_change;
     unsigned int world;
     unsigned int level;
     debug_t debug;
